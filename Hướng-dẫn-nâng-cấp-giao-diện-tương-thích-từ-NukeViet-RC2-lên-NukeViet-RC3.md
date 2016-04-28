@@ -1,4 +1,4 @@
-## Thay đổi code do jquery.ui đã bố trí lại các file
+## Thay đổi giao diện do jquery.ui đã bố trí lại các file
 Tìm kiếm các đoạn liên quan đến js/ui/jquery.ui. để thay thế lại đường dẫn:
 
 Ví dụ
