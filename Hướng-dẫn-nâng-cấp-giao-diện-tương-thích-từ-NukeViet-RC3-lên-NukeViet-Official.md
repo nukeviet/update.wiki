@@ -1,0 +1,248 @@
+### Cập nhật giao diện chính
+Mở themes/ten-theme/theme.php tìm
+
+```php
+// Change theme types
+$mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] : $module_info['mobile'];
+```
+
+Nếu có thay bằng
+
+```php
+// Change theme types
+$mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] : (($module_info['mobile'] != ':pcmod' and $module_info['mobile'] != ':pcsite') ? $module_info['mobile'] : '');
+```
+
+### Cập nhật giao diện module news
+
+Sửa file /themes/ten-theme/modules/news/detail.tpl
+Tìm đến dòng
+
+```html
+{DETAIL.bodytext}
+```
+Thay bằng
+
+```html
+{DETAIL.bodyhtml}
+```
+
+### Cập nhật giao diện module users
+Nếu giao diện của bạn có themes/ten-theme/modules/users/register_form.tpl mở register_form.tpl tìm
+
+```html
+        <div>
+            <div>
+                <div class="form-group text-center check-box required" data-mess="">
+                    <input type="checkbox" name="agreecheck" value="1" class="fix-box" onclick="validErrorHidden(this,3);"/>{LANG.accept2} <a onclick="usageTermsShow('{LANG.usage_terms}');" href="javascript:void(0);"><span class="btn btn-default btn-xs">{LANG.usage_terms}</span></a>
+                </div>
+            </div>
+        </div>
+```
+
+Thêm lên trên 
+
+```html
+    	<!-- BEGIN: agreecheck -->
+```
+
+Thêm xuống dưới
+
+```html
+        <!-- END: agreecheck -->
+```
+
+Mở themes/ten-theme/modules/users/info.tpl nếu có 
+
+Tìm
+
+```html
+<li class="{AVATAR_ACTIVE}"><a data-toggle="tab" href="#edit_avatar" data-location="{EDITINFO_FORM}/avatar">{LANG.edit_avatar}</a></li>
+```
+
+Thêm ra trước
+
+```html
+<!-- BEGIN: edit_avatar -->
+```
+
+Thêm vào sau
+
+```html
+<!-- END: edit_avatar -->
+```
+
+Tìm 
+
+```html
+        <li class="{PASSWORD_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/password" href="#edit_password">{LANG.edit_password}</a></li>
+        <li class="{QUESTION_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/question" href="#edit_question">{LANG.edit_question}</a></li>
+```
+
+Sửa thành
+
+```html
+        <!-- BEGIN: edit_password --><li class="{PASSWORD_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/password" href="#edit_password">{LANG.edit_password}</a></li><!-- END: edit_password -->
+        <!-- BEGIN: edit_question --><li class="{QUESTION_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/question" href="#edit_question">{LANG.edit_question}</a></li><!-- END: edit_question -->
+```
+
+Tìm
+
+```html
+        <li class="{SAFEMODE_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/safemode" href="#edit_safemode">{LANG.safe_mode}</a></li>
+```
+
+Sửa thành
+
+```html
+        <!-- BEGIN: edit_safemode --><li class="{SAFEMODE_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/safemode" href="#edit_safemode">{LANG.safe_mode}</a></li><!-- END: edit_safemode -->
+```
+
+Nếu có file themes/ten-theme/modules/users/groups.tpl cần kiểm tra thay thế lại do có rất nhiều thay đổi
+
+Nếu giao diện của bạn có file themes/ten-theme/modules/users/theme.php, mở
+
+Tìm
+
+```php
+function user_register($gfx_chk, $checkss, $data_questions, $array_field_config, $custom_fields)
+```
+
+Sửa lại thành
+
+```
+function user_register($gfx_chk, $checkss, $data_questions, $array_field_config, $custom_fields, $group_id)
+```
+
+Tìm
+
+```php
+    $username_rule = empty($global_config['nv_unick_type']) ? sprintf($lang_global['username_rule_nolimit'], NV_UNICKMIN, NV_UNICKMAX) : sprintf($lang_global['username_rule_limit'], $lang_global['unick_type_' . $global_config['nv_unick_type']], NV_UNICKMIN, NV_UNICKMAX);
+    $password_rule = empty($global_config['nv_upass_type']) ? sprintf($lang_global['password_rule_nolimit'], NV_UPASSMIN, NV_UPASSMAX) : sprintf($lang_global['password_rule_limit'], $lang_global['upass_type_' . $global_config['nv_upass_type']], NV_UPASSMIN, NV_UPASSMAX);
+```
+
+Thêm lên trên
+
+```php
+	if ($group_id != 0) {
+		$xtpl->assign('USER_REGISTER', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=register/' . $group_id);
+	}
+	
+```
+
+Tìm
+
+```php
+    if ($global_config['allowuserreg'] == 2) {
+        $xtpl->assign('LOSTACTIVELINK_SRC', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=lostactivelink');
+        $xtpl->parse('main.lostactivelink');
+    }
+```
+
+Thêm xuống dưới
+
+```php
+	
+	if (defined('NV_IS_USER') and !defined('ACCESS_ADDUS')) {
+	    $xtpl->parse('main.agreecheck');
+	}
+```
+
+Tìm
+
+```php
+    $xtpl->assign('EDITINFO_FORM', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=editinfo');
+```
+
+Thay lại thành
+
+```php
+    if (defined('ACCESS_EDITUS')) {
+    	$xtpl->assign('EDITINFO_FORM', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=editinfo/' . $data['group_id'] . '/' . $data['userid']);
+    }
+	else {
+		$xtpl->assign('EDITINFO_FORM', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=editinfo');
+	}
+	
+```
+
+Tìm
+
+```php
+    if ($pass_empty) {
+        $xtpl->assign('FORM_HIDDEN', ' hidden');
+        $xtpl->parse('main.question_empty_pass');
+        $xtpl->parse('main.safemode_empty_pass');
+    } else {
+        $xtpl->parse('main.is_old_pass');
+    }
+```
+
+Thay lại thành
+
+```php
+	if ($pass_empty) {
+        $xtpl->assign('FORM_HIDDEN', ' hidden');
+    }
+```
+
+Tìm
+
+```php
+    if (in_array('email', $types)) {
+        if ($pass_empty) {
+            $xtpl->parse('main.tab_edit_email.email_empty_pass');
+        }
+```
+
+Thêm lên trên
+
+```php
+	if (in_array('password', $types)) {
+        if (! $pass_empty and ! defined('ACCESS_PASSUS')) {
+           $xtpl->parse('main.tab_edit_password.is_old_pass');
+        }
+        $xtpl->parse('main.edit_password');
+        $xtpl->parse('main.tab_edit_password');
+    }
+```
+
+Tìm
+
+```php
+        $xtpl->parse('main.edit_others');
+        $xtpl->parse('main.tab_edit_others');
+    }
+```
+
+Thêm xuống dưới
+
+```php
+
+	if (in_array('avatar', $types)) {
+		$xtpl->parse('main.edit_avatar');
+        $xtpl->parse('main.tab_edit_avatar');
+	}
+
+	if (in_array('question', $types)) {
+		if ($pass_empty) {
+	        $xtpl->parse('main.question_empty_pass');
+        }
+		
+		$xtpl->parse('main.edit_question');
+        $xtpl->parse('main.tab_edit_question');
+	}
+	
+	if (in_array('avatar', $types)) {
+		$xtpl->parse('main.edit_avatar');
+        $xtpl->parse('main.tab_edit_avatar');
+	}
+	
+	if (in_array('safemode', $types)) {
+		if ($pass_empty) {
+			$xtpl->parse('main.safemode_empty_pass');
+        }
+		$xtpl->parse('main.edit_safemode');
+        $xtpl->parse('main.tab_edit_safemode');
+	}
+```
