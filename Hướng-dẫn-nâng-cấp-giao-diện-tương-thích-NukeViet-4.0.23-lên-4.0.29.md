@@ -42,3 +42,41 @@ layout/rss.tpl
 
 # Phần 2: Hướng dẫn nâng cấp giao diện
 
+## Bước 1: Xóa bỏ các thành phần không còn sử dụng ở giao diện:
+Nếu giao diện của bạn có tồn tại những file sau
+
+```
+system/flood_blocker.tpl
+system/dump.tpl
+layout/rss.tpl
+css/sitemapindex.xsl
+css/sitemap.xsl
+css/rss.xsl
+```
+
+Nên xóa các file đó vì chúng không còn được sử dụng nữa.
+
+## Bước 2: Kiểm tra lại các thành phần gọi từ giao diện mặc định hoặc các thư viện của bên thứ 3
+
+Nếu giao diện của bạn có gọi từ giao diện mặc định các thành phần sau:
+
+```
+apple-touch-icon.png
+favicon.ico
+css/font-awesome.min.css
+```
+
+Cần:
+- Xóa bỏ những chỗ gọi `apple-touch-icon.png` hoặc tạo mới file apple-touch-icon.png vào giao diện của bạn và thay lại đường dẫn tới giao diện của bạn
+- Xóa bỏ những chỗ gọi `favicon.ico` hoặc tạo mới file favicon.ico vào giao diện của bạn và thay lại đường dẫn tới giao diện của bạn
+- Thay lại đường dẫn tới font-awesome.min.css ví dụ file theme.php có gọi
+
+```php
+$html_links[] = array( 'rel' => 'StyleSheet', 'href' => NV_BASE_SITEURL . 'themes/default/css/font-awesome.min.css' );
+```
+
+Thay lại thành
+
+```php
+
+```
