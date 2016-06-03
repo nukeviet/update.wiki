@@ -398,6 +398,74 @@ Cần thay lại thành
 ```
 
 ### 4.5. Module news
+Nếu giao diện của bạn tồn tại thư mục modules/news cần thực hiện các công việc dưới:
+
+**Chỉnh sửa block block_category.tpl**
+
+Mở block_category.tpl lên tìm `<!-- BEGIN: main -->` thêm lên trên
+
+```html
+<!-- BEGIN: subcat -->
+<ul>
+	<!-- BEGIN: loop -->
+	<li>
+		<a href="{SUBCAT.link}" title="{SUBCAT.title}">{SUBCAT.title0}</a>
+		<!-- BEGIN: sub -->
+		{SUB}
+		<!-- END: sub -->
+	</li>
+	<!-- END: loop -->
+</ul>
+<!-- END: subcat -->
+```
+
+Tìm `{HTML_CONTENT}`, thay lại thành
+
+```html
+				<!-- BEGIN: cat -->
+				<li>
+					<a href="{CAT.link}" title="{CAT.title}">{CAT.title0}</a>
+					<!-- BEGIN: subcat -->
+					<span class="fa arrow expand">&nbsp;</span>
+					{SUBCAT}
+					<!-- END: subcat -->
+				</li>
+				<!-- END: cat -->
+```
+
+> Mục đích: Tùy chỉnh được nội dung xuất ra theo mã trong cặp thẻ `<!-- BEGIN: subcat --><!-- END: subcat -->` thay vì fix cứng trong code.
+
+**Cập nhật block block_newscenter.tpl**
+
+Nếu site có sử dụng block block_newscenter.tpl thì mở block_newscenter.tpl tìm các chỗ có `{main.title}` thay thành {main.titleclean60}, nếu cần hiển thị tiêu đề đầy đủ, thẻ a cần thêm thuộc tính `title="{main.title}"`.
+
+**Cập nhật giao diện đăng tin ngoài site**
+
+Mở content.tpl ra tìm `onclick="get_alias();"` thay lại thành `onclick="get_alias('{OP}');"`
+
+**Cập nhật giao diện chi tiết tin**
+
+Mở detail.tpl tìm `{DETAIL.bodytext}` thay lại thành `{DETAIL.bodyhtml}`
+
+**Cập nhật giao diện in bài viết**
+
+Mở file print.tpl lên thêm vào vị trí thích hợp đoạn
+
+```html
+		<!-- BEGIN: no_public -->
+		<div class="alert alert-warning">
+			{LANG.no_public}
+		</div>
+		<!-- END: no_public -->
+```
+
+> Mục đích: Hiển thị cảnh báo bài viết chưa được xuất bản.
+
+**Cập nhật giao diện tìm kiếm**
+
+Nếu file search.tpl có sử dụng jquery UI cần cập nhật theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
+
+
 
 ### 4.6. Module page
 
