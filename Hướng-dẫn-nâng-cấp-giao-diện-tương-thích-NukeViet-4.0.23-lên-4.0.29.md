@@ -101,7 +101,7 @@ Hãy kiểm tra lại, nếu chúng chưa được tùy chỉnh gì mà vẫn gi
 Giao diện này sẽ được sử dụng nếu trong module có những chỗ gọi hàm `nv_theme_alert`, nếu bạn không cần thiết phải làm giao diện cho phần này có thể bỏ qua, nếu cần thiết hãy sao chép file `themes/default/system/alert.tpl` sang giao diện của bạn và chỉnh sửa cho hợp lý.
 
 ### Thêm chức năng hỗ trợ cấu hình favicon.ico
-Nếu giao diện của bạn muốn hỗ trợ thay đổi favicon.ico theo cấu hình trong admin thì.
+Nếu giao diện của bạn muốn hỗ trợ thay đổi favicon.ico theo cấu hình trong admin (Nếu không cần thiết, bỏ qua bước này) thì.
 Mở theme.php tìm 
 
 ```php
@@ -141,3 +141,52 @@ Thay lại thành
 ```html
 <link rel="shortcut icon" href="{SITE_FAVICON}">
 ```
+
+### Cập nhật do thay đổi cách thức chuyển đổi giao diện mobile, desktop
+Nếu giao diện của bạn có sử dụng chức năng hỗ trợ chuyển đổi mobile, desktop thì thực hiện hướng dẫn bên dưới, nếu không hãy bỏ qua bước này.
+
+**Nếu giao diện của bạn sử dụng nguyên bản code từ giao diện mặc định thì:**
+Mở theme.php tìm các dòng từ
+
+```php
+// Change theme types
+.... khoảng 8 dòng code nữa
+    $xtpl->parse('main.theme_type.loop');
+}
+$xtpl->parse('main.theme_type');
+```
+
+Thay toàn bộ thành
+
+```php
+        // Change theme types
+        if (sizeof($global_config['array_theme_type']) > 1) {
+            $mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] : (($module_info['mobile'] != ':pcmod' and $module_info['mobile'] != ':pcsite') ? $module_info['mobile'] : '');
+            if (empty($mobile_theme) or empty($global_config['switch_mobi_des'])) {
+                $array_theme_type = array_diff($global_config['array_theme_type'], array( 'm' ));
+            } else {
+                $array_theme_type = $global_config['array_theme_type'];
+            }
+            $icons = array('r' => 'random', 'd' => 'desktop', 'm' => 'mobile');
+            $current_theme_type = (isset($global_config['current_theme_type']) and ! empty($global_config['current_theme_type']) and in_array($global_config['current_theme_type'], array_keys($icons))) ? $global_config['current_theme_type'] : 'd';
+            foreach ($array_theme_type as $theme_type) {
+                $xtpl->assign('STHEME_TYPE', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;nv' . NV_LANG_DATA . 'themever=' . $theme_type . '&amp;nv_redirect=' . nv_redirect_encrypt($client_info['selfurl']));
+                $xtpl->assign('STHEME_TITLE', $lang_global['theme_type_' . $theme_type]);
+                $xtpl->assign('STHEME_INFO', sprintf($lang_global['theme_type_chose'], $lang_global['theme_type_' . $theme_type]));
+                $xtpl->assign('STHEME_ICON', $icons[$theme_type]);
+
+                if ($theme_type == $current_theme_type) {
+                    $xtpl->parse('main.theme_type.loop.current');
+                } else {
+                    $xtpl->parse('main.theme_type.loop.other');
+                }
+
+                $xtpl->parse('main.theme_type.loop');
+            }
+            $xtpl->parse('main.theme_type');
+        }
+```
+
+**Nếu giao diện của bạn viết code theo cách riêng thì**
+
+Lưu ý các vấn đề sau để viết lại:
