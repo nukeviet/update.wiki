@@ -15,3 +15,30 @@ layout.body-left-right.tpl => layout.main-left-right.tpl
 layout.body-right.tpl => layout.main-right.tpl
 layout.body.tpl => layout.main.tpl
 ```
+
+## Đưa các thư viện hay dùng vào assets
+Các thư viện sau được loại khỏi giao diện và đưa vào thư mục assets của site
+
+```
+font-awesome
+```
+
+## Xóa bỏ giao diện của hệ thống
+Các phần sau đã được đưa cho hệ thống quản lý (1 file tpl sử dụng cho tất cả các giao diện)
+
+```
+system/flood_blocker.tpl
+system/dump.tpl
+layout/rss.tpl
+```
+
+## Cập nhật giao diện các module
+- users
+- news
+- contact
+- menu
+- comments
+- banners
+
+# Phần 2: Hướng dẫn nâng cấp giao diện
+
