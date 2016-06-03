@@ -204,10 +204,81 @@ $mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] :
 ## Bước 4: Cập nhật giao diện các module liên quan
 
 ### 4.1. Module banners
+Nếu giao diện của bạn tồn tại modules/banners. Mở addads.tpl, trong đó nếu có gọi jquery UI cần chỉnh sửa lại theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
+
+Ví dụ cần thay
+
+```html
+	<link type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.core.css" rel="stylesheet" />
+	<link type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.theme.css" rel="stylesheet" />
+	<link type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.datepicker.css" rel="stylesheet" />
+	<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.core.min.js"></script>
+	<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.datepicker.min.js"></script>
+```
+
+Thành
+
+```html
+	<link type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/jquery-ui/jquery-ui.min.css" rel="stylesheet" />
+	<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/jquery-ui/jquery-ui.min.js"></script>
+```
 
 ### 4.2. Module comment
+Nếu giao diện của bạn tồn tại thư mục modules/comment. Mở main.tpl, trong đó nếu có đoạn
+
+```html
+<!-- BEGIN: jsfile -->
+<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/comment.js"></script>
+<!-- END: jsfile -->
+<!-- BEGIN: cssfile -->
+<link rel="StyleSheet" href="{NV_BASE_SITEURL}themes/{TEMPLATE}/css/comment.css" type="text/css" />
+<!-- END: cssfile -->
+```
+
+Cần thay thành
+
+```html
+<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{TEMPLATE_JS}/js/comment.js"></script>
+<link rel="StyleSheet" href="{NV_BASE_SITEURL}themes/{TEMPLATE_CSS}/css/comment.css" type="text/css" />
+```
+
+> Giải thích đoạn trên: Luôn luôn gọi file `comment.js` và `comment.css` ra thay vì như phiên bản trước gọi ra có điều kiện. Thư mục giao diện cho JS là `{TEMPLATE_JS}` và cho CSS là `{TEMPLATE_CSS}`
+
+Bên dưới, nếu tìm thấy `loginForm()` cần thay lại thành `loginForm('')`
 
 ### 4.3. Module contacts
+Nếu giao diện của bạn tồn tại thư mục modules/contact thì làm các việc sau:
+
+**Thêm giao diện cho block.contact_list.php**
+Giao chép file modules/contact/block.contact_list.tpl từ giao diện default và chỉnh sửa giao diện cho phù hợp với giao diện của bạn.
+
+**Chỉnh sửa block block.contact_form.php**
+Mở block.contact_form.tpl tìm {CHECKSS} nếu có thay lại thành {NV_CHECK_SESSION}
+Tìm vị trí nút gửi nội dung (Nút submit), thêm vào đó thuộc tính ` data-module="{MODULE}"`. VÍ dụ
+
+```html
+    <button type="button" class="ctb btn btn-primary btn-sm"><em class="fa fa-pencil-square-o"></em>{GLANG.feedback}</button>
+```
+
+Thay lại thành
+
+```html
+    <button type="button" class="ctb btn btn-primary btn-sm" data-module="{MODULE}"><em class="fa fa-pencil-square-o"></em>{GLANG.feedback}</button>
+```
+
+Nếu giao diện của bạn tồn tại js/contact.js, mở contact.js tìm đoạn ajax giống dạng
+
+```js
+nv_name_variable + "=contact"
+```
+
+Sửa lại thành 
+
+```js
+nv_name_variable + "=" + b.attr( "data-module" )
+```
+
+> Giải thích: Đoạn trên nhằm đưa giá trị module_name vào phần ajax request để cho phép ảo hóa module contact
 
 ### 4.4. Module menu
 
