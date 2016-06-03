@@ -72,3 +72,5 @@ Thay bằng
 (Tương tự nếu code jquery-ui viết vào trong file php)
 > Gợi ý: Có thể tìm với khóa "js/ui" khi đó sẽ ra cả các file tpl và php có sử dụng.
 
+# Tải lại file đã loại khỏi hệ thống
+Nếu module có sử dụng Class Diagnostic cần tải lại file tại https://github.com/nukeviet/plugin-sitediagnostic/tree/master/vendor/vinades/nukeviet/Client do class này đã bị loại khỏi bản mặc định
