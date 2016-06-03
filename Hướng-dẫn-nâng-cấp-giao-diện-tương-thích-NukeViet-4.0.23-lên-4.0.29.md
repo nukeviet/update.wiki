@@ -78,5 +78,22 @@ $html_links[] = array( 'rel' => 'StyleSheet', 'href' => NV_BASE_SITEURL . 'theme
 Thay lại thành
 
 ```php
+$html_links[] = array( 'rel' => 'StyleSheet', 'href' => NV_BASE_SITEURL . NV_ASSETS_DIR . '/css/font-awesome.min.css' );
+```
+
+**Nếu giao diện của bạn tồn tại các file **
 
 ```
+css/font-awesome.min.css
+fonts/fontawesome-webfont.eot
+fonts/fontawesome-webfont.svg
+fonts/fontawesome-webfont.ttf
+fonts/fontawesome-webfont.woff
+fonts/fontawesome-webfont.woff2
+fonts/FontAwesome.otf
+```
+
+Hãy kiểm tra lại, nếu chúng chưa được tùy chỉnh gì mà vẫn giữ nguyên bản gốc thì **nên** thay đổi lại những chỗ gọi file font-awesome.min.css về thư mục assets của site và xóa bỏ các file trên để giảm dung lượng.
+
+## Bước 3: Kiểm tra và cập nhật phần lõi của giao diện
+ 
