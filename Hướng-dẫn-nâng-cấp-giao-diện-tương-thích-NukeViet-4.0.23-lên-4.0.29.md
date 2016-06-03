@@ -190,3 +190,15 @@ Thay toàn bộ thành
 **Nếu giao diện của bạn viết code theo cách riêng thì**
 
 Lưu ý các vấn đề sau để viết lại:
+- Chỉ có thể chuyển đổi giao diện khi `sizeof($global_config['array_theme_type']) > 1`
+- Giao diện mobile được xác định theo nguyên tắc
+
+```php
+$mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] : (($module_info['mobile'] != ':pcmod' and $module_info['mobile'] != ':pcsite') ? $module_info['mobile'] : '');
+```
+
+- Sau khi kiểm tra các vấn đề trên viết lại đoạn code hỗ trợ chuyển đổi giao diện cho hợp lý.
+
+> Chú ý: Kiểm tra các link chuyển đổi giao diện cần thêm thuộc tính ` rel="nofollow"` tránh bị các máy chủ tìm kiếm đọc vào các link này.
+
+## Bước 4: Cập nhật các module liên quan
