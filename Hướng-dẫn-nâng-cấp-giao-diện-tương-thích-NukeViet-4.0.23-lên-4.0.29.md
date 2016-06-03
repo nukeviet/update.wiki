@@ -100,4 +100,44 @@ Hãy kiểm tra lại, nếu chúng chưa được tùy chỉnh gì mà vẫn gi
 ### Bổ sung giao diện ALERT
 Giao diện này sẽ được sử dụng nếu trong module có những chỗ gọi hàm `nv_theme_alert`, nếu bạn không cần thiết phải làm giao diện cho phần này có thể bỏ qua, nếu cần thiết hãy sao chép file `themes/default/system/alert.tpl` sang giao diện của bạn và chỉnh sửa cho hợp lý.
 
-### 
+### Thêm chức năng hỗ trợ cấu hình favicon.ico
+Nếu giao diện của bạn muốn hỗ trợ thay đổi favicon.ico theo cấu hình trong admin thì.
+Mở theme.php tìm 
+
+```php
+    $xtpl = new XTemplate($layout_file, NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/layout');
+```
+
+Hoặc tương đương. Thêm lên trên
+
+```php
+    $site_favicon = NV_BASE_SITEURL . 'favicon.ico';
+    if (! empty($global_config['site_favicon']) and file_exists(NV_ROOTDIR . '/' . $global_config['site_favicon'])) {
+        $site_favicon = NV_BASE_SITEURL . $global_config['site_favicon'];
+    }
+
+```
+
+Tìm 
+
+```php
+    $xtpl->assign('NV_COOKIE_PREFIX', $global_config['cookie_prefix']);
+```
+
+Hoặc tương đương, thêm xuống dưới
+
+```php
+    $xtpl->assign('SITE_FAVICON', $site_favicon);
+```
+
+Mở header_only.tpl (Hoặc tương đương) tìm
+
+```html
+<link rel="shortcut icon" href="{NV_BASE_SITEURL}themes/{TEMPLATE}/favicon.ico">
+```
+
+Thay lại thành
+
+```html
+<link rel="shortcut icon" href="{SITE_FAVICON}">
+```
