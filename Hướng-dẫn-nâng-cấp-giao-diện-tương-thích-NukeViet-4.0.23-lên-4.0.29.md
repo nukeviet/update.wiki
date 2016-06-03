@@ -201,4 +201,20 @@ $mobile_theme = empty($module_info['mobile']) ? $global_config['mobile_theme'] :
 
 > Chú ý: Kiểm tra các link chuyển đổi giao diện cần thêm thuộc tính ` rel="nofollow"` tránh bị các máy chủ tìm kiếm đọc vào các link này.
 
-## Bước 4: Cập nhật các module liên quan
+## Bước 4: Cập nhật giao diện các module liên quan
+
+### 4.1. Module banners
+
+### 4.2. Module comment
+
+### 4.3. Module contacts
+
+### 4.4. Module menu
+
+### 4.5. Module news
+
+### 4.6. Module page
+
+### 4.7. Module users
+
+## Bước 5: Kiểm tra lại phần javascript của giao diện để hỗ trợ tốt các chức năng của hệ thống
