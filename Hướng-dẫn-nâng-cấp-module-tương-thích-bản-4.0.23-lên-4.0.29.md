@@ -6,7 +6,7 @@ Tìm tất cả và thay thế những chỗ có cache theo quy luật sau
 ```
 nv_get_cache  thành: $nv_Cache->getItem
 nv_set_cache  thành: $nv_Cache->setItem
-nv_delete_all_cache(  thành: $nv_Cache->delAll
+nv_delete_all_cache  thành: $nv_Cache->delAll
 nv_del_moduleCache  thành: $nv_Cache->delMod
 nv_db_cache  thành: $nv_Cache->db
 ```
