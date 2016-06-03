@@ -35,3 +35,40 @@ Các class sau mặc định không sử dung, nếu module của bạn còn s�
 Minify_CSS_Compressor
 CheckUrl
 ```
+
+# Cập nhật do thay đổi phân quyền
+Hệ thống mặc định tạo ra nhóm thành viên mới đăng ký với ID=7, nếu module của bạn có sử dụng chức năng phân quyền cần lưu ý. Nhóm thành viên mới đăng ký là những thành viên vừa đăng ký xong, chưa được admin hoặc trưởng nhóm cho thành thành viên chính thức (Nhóm này mặc định không có, chỉ có nếu như module users có kích hoạt).
+
+# Cập nhật lại những chỗ gọi JQUERY UI
+Tìm kiếm các đoạn liên quan đến js/ui/jquery.ui. để thay thế lại đường dẫn:
+
+Ví dụ
+
+```html
+<link rel="stylesheet" type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.core.css">
+<link rel="stylesheet" type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.theme.css">
+<link rel="stylesheet" type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.datepicker.css">
+```
+
+Thay bằng:
+
+```html
+<link rel="stylesheet" type="text/css" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/jquery-ui/jquery-ui.min.css">
+```
+
+Tìm các đoạn:
+
+```html
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.core.min.js"></script>
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.datepicker.min.js"></script>
+```
+
+Thay bằng
+
+```html
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/jquery-ui/jquery-ui.min.js"></script>
+```
+
+(Tương tự nếu code jquery-ui viết vào trong file php)
+> Gợi ý: Có thể tìm với khóa "js/ui" khi đó sẽ ra cả các file tpl và php có sử dụng.
+
