@@ -250,9 +250,11 @@ Bên dưới, nếu tìm thấy `loginForm()` cần thay lại thành `loginForm
 Nếu giao diện của bạn tồn tại thư mục modules/contact thì làm các việc sau:
 
 **Thêm giao diện cho block.contact_list.php**
+
 Giao chép file modules/contact/block.contact_list.tpl từ giao diện default và chỉnh sửa giao diện cho phù hợp với giao diện của bạn.
 
 **Chỉnh sửa block block.contact_form.php**
+
 Mở block.contact_form.tpl tìm {CHECKSS} nếu có thay lại thành {NV_CHECK_SESSION}
 Tìm vị trí nút gửi nội dung (Nút submit), thêm vào đó thuộc tính ` data-module="{MODULE}"`. VÍ dụ
 
@@ -280,7 +282,120 @@ nv_name_variable + "=" + b.attr( "data-module" )
 
 > Giải thích: Đoạn trên nhằm đưa giá trị module_name vào phần ajax request để cho phép ảo hóa module contact
 
+**Chỉnh sửa giao diện block block.department.php**
+
+Mở block.department.tpl nếu có, tìm
+
+```html
+<!-- END: phone -->
+```
+
+Thêm vào sau
+
+```html
+				<!-- BEGIN: address -->
+				<tr>
+					<td>{LANG.address}</td>
+					<td>{DEPARTMENT.address}</td>
+				</tr>
+				<!-- END: address -->
+```
+
+Giải thích: Hiển thị địa chỉ bộ phận hỗ trợ sau thông tin điện thoại hỗ trợ.
+
+**Chỉnh sửa giao diện gửi contact**
+
+Mở form.tpl nếu có. Tìm `loginForm()` nếu có cần thay lại thành `loginForm('')`
+
+```html
+loginForm()
+```
+
+Tìm 
+
+```html
+		<div class="form-group">
+            <div class="middle text-right clearfix">
+                <img width="{GFX_WIDTH}" height="{GFX_HEIGHT}" title="{LANG.captcha}" alt="{LANG.captcha}" src="{NV_BASE_SITEURL}index.php?scaptcha=captcha&t={NV_CURRENTTIME}" class="captchaImg display-inline-block">
+```
+
+Nếu có thêm lên trên
+
+```html
+        <div class="form-group">
+            <label><input type="checkbox" name="sendcopy" value="1" checked="checked" /><span>{LANG.sendcopy}</span></label>
+        </div>
+```
+
+> Mục đích: Hiển thị tùy chọn gửi bản sao cho tôi khi người sử dụng gửi liên hệ.
+
+**Chỉnh sửa giao diện nội dung liên hệ đã gửi**
+
+Mở sendcontact.tpl nếu có, trong có cần đặt toàn bộ các nội dung khác `{TITLE}` và `{CONTENT}` nằm vào cặp thẻ
+
+```html
+<!-- BEGIN: sendinfo -->
+<!-- END: sendinfo -->
+```
+
+Ví dụ:
+
+```html
+-------------------------------------<br /><br />
+{LANG.sendinfo}: {SITE_NAME} (<a href="{SITE_URL}">{SITE_URL}</a>)<br />
+{LANG.sendinfo2}:<br />
+<ul>
+<li>{LANG.fullname}: {FULLNAME}</li>
+<li>{LANG.email}: {EMAIL}</li>
+<!-- BEGIN: phone -->
+<li>{LANG.phone}: {PHONE}</li>
+<!-- END: phone -->
+<li>IP: {IP}</li>
+<!-- BEGIN: cat -->
+<li>{LANG.cat}: {CAT}</li>
+<!-- END: cat -->
+<!-- BEGIN: part -->
+<li>{LANG.part}: {PART}</li>
+<!-- END: part -->
+</ul>
+```
+
+Thay lại thành
+
+```html
+<!-- BEGIN: sendinfo -->
+-------------------------------------<br /><br />
+{LANG.sendinfo}: {SITE_NAME} (<a href="{SITE_URL}">{SITE_URL}</a>)<br />
+{LANG.sendinfo2}:<br />
+<ul>
+    <!-- BEGIN: cat -->
+    <li>{LANG.cat}: {CAT}</li>
+    <!-- END: cat -->
+    <li>{LANG.part}: {PART}</li>
+    <li>{LANG.fullname}: {FULLNAME}</li>
+    <li>{LANG.email}: {EMAIL}</li>
+    <!-- BEGIN: phone -->
+    <li>{LANG.phone}: {PHONE}</li>
+    <!-- END: phone -->
+    <li>IP: {IP}</li>
+</ul>
+<!-- END: sendinfo -->
+```
+
 ### 4.4. Module menu
+Kiểm tra lại nếu giao diện của bạn có thư mục modules/menu, trong đó các file tpl có sử dụng jquery.UI cần cập nhật theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
+
+Ví dụ: modules/menu/global.slimmenu.tpl có
+
+```html
+<script src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/ui/jquery.ui.effect.js"></script>
+```
+
+Cần thay lại thành
+
+```html
+<script src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/jquery-ui/jquery-ui.min.js"></script>
+```
 
 ### 4.5. Module news
 
