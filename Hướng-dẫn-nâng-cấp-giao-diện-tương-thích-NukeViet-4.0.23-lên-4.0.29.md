@@ -582,4 +582,180 @@ Thêm vào thẻ <div> thuộc tính ` id="other_form"`
 > Mục đích: Dùng javascript cho ẩn liên kết sau khi đăng nhập bằng ajax thành công.
 
 
+**Chỉnh sửa info.tpl**
+
+Tìm và thay thế các đoạn gọi jquery UI theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
+
+Phần nav, đưa toàn bộ các item vào cặp thẻ điều kiện, mẫu như sau:
+
+```html
+<li class="{BASIC_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/basic" href="#edit_basic">{LANG.edit_basic}</a></li>
+<li class="{AVATAR_ACTIVE}"><a data-toggle="tab" href="#edit_avatar" data-location="{EDITINFO_FORM}/avatar">{LANG.edit_avatar}</a></li>
+<!-- BEGIN: edit_username --><li class="{USERNAME_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/username" href="#edit_username">{LANG.edit_login}</a></li><!-- END: edit_username -->
+<!-- BEGIN: edit_email --><li class="{EMAIL_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/email" href="#edit_email">{LANG.edit_email}</a></li><!-- END: edit_email -->
+<li class="{PASSWORD_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/password" href="#edit_password">{LANG.edit_password}</a></li>
+<li class="{QUESTION_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/question" href="#edit_question">{LANG.edit_question}</a></li>
+<!-- BEGIN: edit_openid --><li class="{OPENID_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/openid" href="#edit_openid">{LANG.openid_administrator}</a></li><!-- END: edit_openid -->
+<!-- BEGIN: edit_group --><li class="{GROUP_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/group" href="#edit_group">{LANG.group}</a></li><!-- END: edit_group -->
+<!-- BEGIN: edit_others --><li class="{OTHERS_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/others" href="#edit_others">{LANG.edit_others}</a></li><!-- END: edit_others -->
+<li class="{SAFEMODE_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/safemode" href="#edit_safemode">{LANG.safe_mode}</a></li>
+```
+
+Chuyển thành
+
+```html
+<li class="{BASIC_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/basic" href="#edit_basic">{LANG.edit_basic}</a></li>
+<!-- BEGIN: edit_avatar --><li class="{AVATAR_ACTIVE}"><a data-toggle="tab" href="#edit_avatar" data-location="{EDITINFO_FORM}/avatar">{LANG.edit_avatar}</a></li><!-- END: edit_avatar -->
+<!-- BEGIN: edit_username --><li class="{USERNAME_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/username" href="#edit_username">{LANG.edit_login}</a></li><!-- END: edit_username -->
+<!-- BEGIN: edit_email --><li class="{EMAIL_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/email" href="#edit_email">{LANG.edit_email}</a></li><!-- END: edit_email -->
+<!-- BEGIN: edit_password --><li class="{PASSWORD_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/password" href="#edit_password">{LANG.edit_password}</a></li><!-- END: edit_password -->
+<!-- BEGIN: edit_question --><li class="{QUESTION_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/question" href="#edit_question">{LANG.edit_question}</a></li><!-- END: edit_question -->
+<!-- BEGIN: edit_openid --><li class="{OPENID_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/openid" href="#edit_openid">{LANG.openid_administrator}</a></li><!-- END: edit_openid -->
+<!-- BEGIN: edit_group --><li class="{GROUP_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/group" href="#edit_group">{LANG.group}</a></li><!-- END: edit_group -->
+<!-- BEGIN: edit_others --><li class="{OTHERS_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/others" href="#edit_others">{LANG.edit_others}</a></li><!-- END: edit_others -->
+<!-- BEGIN: edit_safemode --><li class="{SAFEMODE_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/safemode" href="#edit_safemode">{LANG.safe_mode}</a></li><!-- END: edit_safemode -->
+```
+
+Bên dưới, đưa các tab content vào trong cặp thẻ mở và đóng tương ứng. Ví dụ:
+
+Đoạn
+
+```html
+<div id="edit_avatar" class="tab-pane fade {TAB_AVATAR_ACTIVE}">
+	<div class="page panel panel-default">
+		<div class="panel-body bg-lavender">
+			<div class="margin-bottom">
+				<img id="myavatar" class="img-thumbnail bg-gainsboro" src="{DATA.photo}" width="{DATA.photoWidth}" height="{DATA.photoHeight}" data-default="{AVATAR_DEFAULT}" />
+			</div>
+			<div>
+				<button type="button" class="btn btn-primary btn-xs margin-right-sm" onclick="changeAvatar('{URL_AVATAR}');">{LANG.change_avatar}</button>
+				<button type="button" class="btn btn-danger btn-xs" id="delavatar" onclick="deleteAvatar('#myavatar','{DATA.checkss}',this)"{DATA.imgDisabled}>{GLANG.delete}</button>
+			</div>
+		</div>
+	</div>
+</div>
+```
+
+Thêm lên trên
+
+```html
+<!-- BEGIN: tab_edit_avatar -->
+```
+
+Thêm xuống dưới
+
+```html
+<!-- END: tab_edit_avatar -->
+```
+
+Tiếp tục tương tự cho các tab content:
+
+```
+edit_password
+edit_question
+edit_safemode
+```
+
+**Chỉnh sửa login.tpl**
+
+Mở login.tpl tìm thẻ chứa đoạn `<!-- BEGIN: navbar -->` và `<!-- END: navbar -->` thêm vào thuộc tính ` id="other_form"`.
+
+> Mục đích: Cho ẩn menu sau khi đăng nhập bằng ajax thành công.
+
+**Chỉnh sửa login_form.tpl**
+
+Mở login_form.tpl: 
+
+Tìm `placeholder="{GLANG.username}"` nếu có thay bằng `placeholder="{GLANG.username_email}"`.
+
+Tìm thêm vào trên `<!-- BEGIN: openid -->` hoặc vị trí thích hợp đoạn code:
+
+```html
+
+<!-- BEGIN: allowuserreg2_form -->
+<div class="form-group">
+	<div class="text-right clearfix">
+		<a href="#" onclick="modalShowByObj('#guestReg_{BLOCKID}')">{GLANG.register}</a>
+	</div>
+</div>
+<!-- END: allowuserreg2_form -->
+
+<!-- BEGIN: allowuserreg_linkform -->
+<div class="form-group">
+	<div class="text-right clearfix">
+		<a href="{USER_REGISTER}">{GLANG.register}</a>
+	</div>
+</div>
+<!-- END: allowuserreg_linkform -->
+```
+
+> Mục đích: Hỗ trợ cho block login có thể hiển thị theo dạng form và dạng button.
+
+**Chỉnh sửa lostactivelink.tpl**
+
+Mở lostactivelink.tpl: 
+
+Tìm `placeholder="{LANG.field}"` nếu có thay bằng `placeholder="{GLANG.username_email}"`
+
+**Chỉnh sửa lostpass_form.tpl**
+
+Mở lostpass_form.tpl:
+
+Tìm `placeholder="{LANG.field}"` nếu có thay bằng `placeholder="{GLANG.username_email}"`
+
+**Chỉnh sửa register.tpl**
+
+Tìm và thay thế các đoạn gọi jquery UI theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
+
+**Chỉnh sửa register_form.tpl**
+
+Mở register_form.tpl:
+
+Tìm `{GLANG.username_empty}` nếu có thay bằng `{USERNAME_RULE}`.
+
+Tìm `{GLANG.password_empty}` nếu có thay bằng `{PASSWORD_RULE}`
+
+Đưa toàn bộ các thẻ chứa input `name="agreecheck"` vào trong thẻ `<!-- BEGIN: agreecheck -->` và `<!-- END: agreecheck -->`. Ví dụ:
+
+```html
+<div>
+	<div>
+		<div class="form-group text-center check-box required" data-mess="">
+			<input type="checkbox" name="agreecheck" value="1" class="fix-box" onclick="validErrorHidden(this,3);"/>{LANG.accept2} <a onclick="usageTermsShow('{LANG.usage_terms}');" href="javascript:void(0);"><span class="btn btn-default btn-xs">{LANG.usage_terms}</span></a>
+		</div>
+	</div>
+</div>
+```
+
+Thay lại thành
+
+```html
+<!-- BEGIN: agreecheck -->
+<div>
+	<div>
+		<div class="form-group text-center check-box required" data-mess="">
+			<input type="checkbox" name="agreecheck" value="1" class="fix-box" onclick="validErrorHidden(this,3);"/>{LANG.accept2} <a onclick="usageTermsShow('{LANG.usage_terms}');" href="javascript:void(0);"><span class="btn btn-default btn-xs">{LANG.usage_terms}</span></a>
+		</div>
+	</div>
+</div>
+<!-- END: agreecheck -->
+```
+
+**Chỉnh sửa userinfo.tpl**
+
+Mở userinfo.tpl:
+
+Thêm vào sau khu vực hiển thị ngày tham gia của thành viên (`{USER.regdate}`) đoạn code
+
+```html
+<!-- BEGIN: group_manage -->
+<tr>
+	<td>{LANG.group_manage_count}</td>
+	<td>{USER.group_manage} <a href="{URL_GROUPS}" title="{LANG.group_manage_list}">({LANG.group_manage_list})</a></td>
+</tr>
+<!-- END: group_manage -->
+```
+
+> Mục đích: Hiển thị liên kết và số nhóm quản lý nếu thành viên là trưởng nhóm.
+
 ## Bước 5: Kiểm tra lại phần javascript của giao diện để hỗ trợ tốt các chức năng của hệ thống
