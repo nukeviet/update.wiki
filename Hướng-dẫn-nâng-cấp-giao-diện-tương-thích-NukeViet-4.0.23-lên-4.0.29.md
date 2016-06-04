@@ -468,6 +468,27 @@ Nếu file search.tpl có sử dụng jquery UI cần cập nhật theo hướng
 
 
 ### 4.6. Module page
+Nếu giao diện của bạn tồn tại thư mục modules/page hãy làm những việc bên dưới:
+Mở main.tpl tìm `<!-- BEGIN: image -->` thay thành `<!-- BEGIN: imagecenter -->`, tìm `<!-- END: image -->` thay thành `<!-- END: imagecenter -->`
+
+Tìm 
+
+```html
+<!-- END: socialbutton -->
+```
+
+Thêm xuống dưới 
+
+```html
+        <!-- BEGIN: imageleft -->
+        <figure class="article left noncaption pointer" style="width:100px" onclick="modalShow('', '<img src={CONTENT.image} />');">
+                <img alt="{CONTENT.title}" src="{CONTENT.image}" width="{CONTENT.imageWidth}" class="img-thumbnail" />
+                <!-- BEGIN: alt --><figcaption>{CONTENT.imagealt}</figcaption><!-- END: alt -->
+        </figure>
+        <!-- END: imageleft -->
+```
+
+> Mục đích: Thay đổi phần ảnh đại diện hiện tại thành kiểu hiển thị chính giữa và thêm cấu hình hiển thị ảnh bên trái
 
 ### 4.7. Module users
 
