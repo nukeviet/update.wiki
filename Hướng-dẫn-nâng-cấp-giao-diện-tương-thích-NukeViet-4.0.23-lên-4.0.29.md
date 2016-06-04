@@ -578,6 +578,7 @@ Tìm đoạn sau:
 
 Thêm vào thẻ <div> thuộc tính ` id="other_form"`
 
+
 > Mục đích: Dùng javascript cho ẩn liên kết sau khi đăng nhập bằng ajax thành công.
 
 
