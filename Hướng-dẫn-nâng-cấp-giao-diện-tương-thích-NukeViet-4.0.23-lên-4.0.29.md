@@ -466,6 +466,55 @@ Mở file print.tpl lên thêm vào vị trí thích hợp đoạn
 Nếu file search.tpl có sử dụng jquery UI cần cập nhật theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
 
 
+**Chỉnh sửa viewcat_grid.tpl**
+
+Mở viewcat_grid.tpl:
+
+Tìm `{CONTENT.hitscm}` nếu có, đưa thành phần chứa nó vào cặp thẻ `<!-- BEGIN: comment -->` và `<!-- END: comment -->`. Ví dụ:
+
+```html
+<li>
+	<em class="fa fa-comment-o">&nbsp;</em> {LANG.total_comment}: {CONTENT.hitscm}
+</li>
+```
+
+Thay thành
+
+```html
+<!-- BEGIN: comment -->
+<li>
+	<em class="fa fa-comment-o">&nbsp;</em> {LANG.total_comment}: {CONTENT.hitscm}
+</li>
+<!-- END: comment -->
+```
+
+Xác định vị trí code giữa thẻ `<!-- BEGIN: viewcatloop -->` và `<!-- END: viewcatloop -->`. Trong đó tìm phần data của thẻ và đưa chúng vào cặp `<!-- BEGIN: tooltip -->` `<!-- END: tooltip -->`. Ví dụ:
+
+```html
+<h4><a class="show" href="{CONTENT.link}" data-content="{CONTENT.hometext_clean}" data-img="{CONTENT.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}" title="{CONTENT.title}">{CONTENT.title}</a></h4>
+```
+
+Thay lại thành 
+
+```html
+<h4><a class="show" href="{CONTENT.link}" <!-- BEGIN: tooltip -->data-content="{CONTENT.hometext_clean}" data-img="" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{CONTENT.title}">{CONTENT.title}</a></h4>
+```
+
+**Chỉnh sửa viewcat_list.tpl**
+
+Mở viewcat_list.tpl:
+
+Xác định vị trí code giữa thẻ `<!-- BEGIN: viewcatloop -->` và `<!-- END: viewcatloop -->`. Trong đó tìm phần data của thẻ và đưa chúng vào cặp `<!-- BEGIN: tooltip -->` `<!-- END: tooltip -->`. Ví dụ:
+
+```html
+<a class="show h4" href="{CONTENT.link}" data-content="{CONTENT.hometext}" data-img="{CONTENT.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}" title="{CONTENT.title}">
+```
+
+Thay lại thành
+
+```html
+<a class="show h4" href="{CONTENT.link}" <!-- BEGIN: tooltip -->data-content="{CONTENT.hometext}" data-img="{CONTENT.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{CONTENT.title}">
+```
 
 ### 4.6. Module page
 
