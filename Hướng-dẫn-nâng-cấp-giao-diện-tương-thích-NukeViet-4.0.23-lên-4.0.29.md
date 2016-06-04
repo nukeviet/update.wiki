@@ -468,7 +468,9 @@ Nếu file search.tpl có sử dụng jquery UI cần cập nhật theo hướng
 
 
 ### 4.6. Module page
+
 Nếu giao diện của bạn tồn tại thư mục modules/page hãy làm những việc bên dưới:
+
 Mở main.tpl tìm `<!-- BEGIN: image -->` thay thành `<!-- BEGIN: imagecenter -->`, tìm `<!-- END: image -->` thay thành `<!-- END: imagecenter -->`
 
 Tìm 
