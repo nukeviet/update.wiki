@@ -516,6 +516,55 @@ Thay lại thành
 <a class="show h4" href="{CONTENT.link}" <!-- BEGIN: tooltip -->data-content="{CONTENT.hometext}" data-img="{CONTENT.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"<!-- END: tooltip --> title="{CONTENT.title}">
 ```
 
+**Chỉnh sửa viewcat_main_bottom.tpl**
+
+Mở viewcat_main_bottom.tpl:
+
+Thêm vào file tại những vị trí thích hợp hai đoạn sau:
+
+```html
+	<!-- BEGIN: block_topcat -->
+	<div class="block-top clear">
+		{BLOCK_TOPCAT}
+	</div>
+	<!-- END: block_topcat -->
+```
+
+Và 
+
+```html
+<!-- BEGIN: block_bottomcat -->
+<div class="bottom-cat clear">
+	{BLOCK_BOTTOMCAT}
+</div>
+<!-- END: block_bottomcat -->
+```
+
+Ví dụ bên trên
+
+```html
+		<div class="panel-body">
+			<!-- BEGIN: image -->
+```
+
+Và bên dưới
+
+```html
+			<!-- END: related -->
+		</div>
+	</div>
+```
+
+> Mục đích: Chèn thêm block riêng ở mỗi chuyên mục
+
+Tìm các phần hiển thị số bình luận của tin (Có chứa `{LANG.total_comment}: {CONTENT.hitscm}`) nếu có, đưa chúng vào cặp thẻ `<!-- BEGIN: comment -->` và `<!-- END: comment -->`.
+
+Tìm các phần định nghĩa tooltip (có chứa dạng `data-content="{OTHER.hometext}" data-img="{OTHER.imghome}" data-rel="tooltip" data-placement="{TOOLTIP_POSITION}"`) đưa chúng vào cặp thẻ `<!-- BEGIN: tooltip -->` và `<!-- END: tooltip -->`.
+
+**Thực hiện công việc tương tự như trên (phần sửa viewcat_main_bottom.tpl) cho viewcat_main_left.tpl, viewcat_main_right.tpl, viewcat_page.tpl, viewcat_top.tpl**
+
+> Chú ý: viewcat_page.tpl, viewcat_top.tpl không có phần hiển thị quảng cáo `{BLOCK_TOPCAT}` và `{BLOCK_BOTTOMCAT}`.
+
 ### 4.6. Module page
 
 Nếu giao diện của bạn tồn tại thư mục modules/page hãy làm những việc bên dưới:
