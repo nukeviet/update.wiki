@@ -493,5 +493,92 @@ Thêm xuống dưới
 > Mục đích: Thay đổi phần ảnh đại diện hiện tại thành kiểu hiển thị chính giữa và thêm cấu hình hiển thị ảnh bên trái
 
 ### 4.7. Module users
+Nếu giao diện của bạn tồn tại thư mục modules/users thì làm các việc bên dưới.
+
+Copy hai file `getuserid.tpl` và `groups.tpl` từ giao diện mặc định sang giao diện của bạn và chỉnh sửa giao diện cho phù hợp
+
+> Hai file này thuộc về giao diện phần chức năng của trưởng nhóm làm việc ngoài site.
+
+**Chỉnh sửa block.login.tpl**
+
+Mở file block.login.tpl, tìm
+
+```html
+<!-- BEGIN: main -->
+```
+
+Thêm xuống dưới
+
+```html
+<!-- BEGIN: display_button -->
+```
+
+Tìm 
+
+```html
+<!-- END: allowuserreg2 -->
+```
+
+Thêm xuống dưới
+
+```html
+    <!-- BEGIN: allowuserreg_link -->
+    <a href="{USER_REGISTER}" class="register btn btn-primary btn-sm">{GLANG.register}</a>
+    <!-- END: allowuserreg_link -->
+```
+
+Tìm 
+
+```html
+<!-- BEGIN: allowuserreg -->
+```
+
+Thêm lên trên
+
+```html
+<!-- END FORFOOTER -->
+<!-- END: display_button -->
+
+<!-- BEGIN: display_form -->
+{FILE "login_form.tpl"}
+<!-- END: display_form -->
+```
+
+Tìm và thay thế các đoạn gọi jquery UI theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
+
+Tìm
+
+```html
+<!-- END: signed -->
+```
+
+Thêm lên trên
+
+```html
+<script src="{NV_BASE_SITEURL}themes/default/js/users.js"></script>
+```
+
+> Mục đích: Hỗ trợ giao diện đăng nhập / đăng ký dạng form thay vì popup như trước
+
+**Chỉnh sửa block.user_button.tpl**
+
+Mở block.user_button.tpl:
+
+Tìm và thay thế các đoạn gọi jquery UI theo hướng dẫn https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%C6%B0%C6%A1ng-th%C3%ADch-b%E1%BA%A3n-4.0.23-l%C3%AAn-4.0.29#c%E1%BA%ADp-nh%E1%BA%ADt-l%E1%BA%A1i-nh%E1%BB%AFng-ch%E1%BB%97-g%E1%BB%8Di-jquery-ui
+
+Tìm đoạn sau:
+
+```html
+            <div class="text-center margin-top-lg">
+                <a href="{USER_LOSTPASS}">{GLANG.lostpass}?</a>
+            </div>
+```
+
+> Đoạn hiển thị liên kết quên mật khẩu thành viên
+
+Thêm vào thẻ <div> thuộc tính ` id="other_form"`
+
+> Mục đích: Dùng javascript cho ẩn liên kết sau khi đăng nhập bằng ajax thành công.
+
 
 ## Bước 5: Kiểm tra lại phần javascript của giao diện để hỗ trợ tốt các chức năng của hệ thống
