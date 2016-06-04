@@ -857,3 +857,301 @@ Thêm vào sau khu vực hiển thị ngày tham gia của thành viên (`{USER.
 > Mục đích: Hiển thị liên kết và số nhóm quản lý nếu thành viên là trưởng nhóm.
 
 ## Bước 5: Kiểm tra lại phần javascript của giao diện để hỗ trợ tốt các chức năng của hệ thống
+
+
+## 5.1. Kiểm tra javascript giao diện chính
+
+Kiểm tra javascript chính (thường ở file main.js hoặc ten-theme.js) nếu có hàm `function loginForm()` cần thêm tham số truyền vào `redirect`. Ví dụ
+
+```js
+function loginForm()
+```
+
+Thay thành
+
+```js
+function loginForm(redirect)
+```
+
+Trong hàm, đoạn url request cần bổ sung thêm redirect ví dụ:
+
+```js
+url: nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=users&' + nv_fc_variable + '=login',
+```
+
+Thay thành 
+
+```js
+url: nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=users&' + nv_fc_variable + '=login' + redirect,
+```
+
+Với 
+
+```js
+if(redirect != '') redirect = '&nv_redirect=' + redirect;
+```
+
+## 5.2. Kiểm tra js module news.
+
+Nếu giao diện của bạn tồn tại file js/news.js cần kiểm tra như sau:
+
+Hàm `get_alias()` cần truyền vào tham số `op`
+
+Ví dụ:
+
+```js
+function get_alias() {
+```
+
+Thay thành
+
+```js
+function get_alias(op) {
+```
+
+Bên trong hàm
+
+```js
+$.post(script_name + '?' + nv_name_variable + '=' + nv_module_name + '&' + nv_fc_variable + '=content&nocache=' + new Date().getTime(), 'get_alias=' + encodeURIComponent(title), function(res) {
+```
+
+Thay lại thành
+$.post(script_name + '?' + nv_name_variable + '=' + nv_module_name + '&' + nv_fc_variable + '=' + op + '&nocache=' + new Date().getTime(), 'get_alias=' + encodeURIComponent(title), function(res) {
+```js
+
+**Chỉnh sửa tối ưu phần chỉnh kích thước ảnh tại trang xem bài viết**
+
+Nếu có đoạn như sau 
+
+```js
+$(window).load(function(){
+	var newsW = $('#news-bodyhtml').innerWidth();
+	$.each($('#news-bodyhtml img'), function(){
+		var w = $(this).innerWidth();
+		var h = $(this).innerHeight();
+		
+		if( w > newsW ){
+			$(this).prop('width', newsW);
+			$(this).prop('height', h * newsW / w);
+		}
+	});
+});
+```
+
+Thay lại thành
+
+```js
+function fix_news_image(){
+	var news = $('#news-bodyhtml'), newsW, w, h;
+	if( news.length ){
+		var newsW = news.innerWidth();
+		$.each($('img', news), function(){
+			if( typeof $(this).data('width') == "undefined" ){
+				w = $(this).innerWidth();
+				h = $(this).innerHeight();
+				$(this).data('width', w);
+				$(this).data('height', h);
+			}else{
+				w = $(this).data('width');
+				h = $(this).data('height');
+			}
+			
+			if( w > newsW ){
+				$(this).prop('width', newsW);
+				$(this).prop('height', h * newsW / w);
+			}
+		});
+	}
+}
+
+$(window).load(function(){
+	fix_news_image();
+});
+
+$(window).on("resize", function() {
+	fix_news_image();
+});
+```
+
+> Chú ý: Nội dung bài viết cần nằm trong thẻ có ID = news-bodyhtml, nếu ID khác hãy đổi giá trị `$('#news-bodyhtml')` thành giá trị tương ứng.
+
+## 5.3. Kiểm tra js module page.
+
+Nếu giao diện của bạn tồn tại file js/page.js cần kiểm tra như sau:
+
+Để hỗ trợ việc chỉnh kích thước ảnh tại trang xem bài viết phù hợp với nhiều loại màn hình, tiến cử thêm vào cuối file đoạn code:
+
+```js
+function fix_page_image(){
+	var postHtml = $('#page-bodyhtml'), postHtmlW, w, h;
+	if( postHtml.length ){
+		var postHtmlW = postHtml.innerWidth();
+		$.each($('img', postHtml), function(){
+			if( typeof $(this).data('width') == "undefined" ){
+				w = $(this).innerWidth();
+				h = $(this).innerHeight();
+				$(this).data('width', w);
+				$(this).data('height', h);
+			}else{
+				w = $(this).data('width');
+				h = $(this).data('height');
+			}
+			
+			if( w > postHtmlW ){
+				$(this).prop('width', postHtmlW);
+				$(this).prop('height', h * postHtmlW / w);
+			}
+		});
+	}
+}
+
+$(window).load(function(){
+	fix_page_image();
+});
+
+$(window).on("resize", function() {
+	fix_page_image();
+});
+```
+
+> Chú ý: Nội dung bài viết cần nằm trong thẻ có ID = page-bodyhtml, nếu ID khác hãy đổi giá trị `$('#page-bodyhtml')` thành giá trị tương ứng.
+
+## 5.3. Kiểm tra js module users.
+
+Nếu giao diện của bạn tồn tại file js/users.js cần kiểm tra như sau:
+
+**Chỉnh sửa tối ưu code xử lý ajax**
+
+Tìm những đoạn có dạng sau:
+
+```js
+$("[name=" + e.input + "]"
+$(a).find("[name=" + d.input + "]")
+```
+
+Thay tương ứng thành
+
+```js
+$("[name=\"" + e.input + "\"]"
+$(a).find("[name=\"" + d.input + "\"]")
+```
+
+Nếu có
+
+```js
+function usageTermsShow(t) {
+```
+
+Trong hàm đó tìm
+
+```js
+modalShow(t, e)
+```
+
+Thay lại thành
+
+```js
+if ($('#sitemodal').length) {
+	if (!$('#sitemodalTerm').length) {
+		$('body').append('<div id="sitemodalTerm" class="modal fade" role="dialog">' + $('#sitemodal').html() + '</div>')
+	}
+	"" != t && 'undefined' != typeof t && $("#sitemodalTerm .modal-content").prepend('<div class="modal-header"><h2 class="modal-title">' + t + '</h2></div>');
+	$("#sitemodalTerm").find(".modal-title").html(t);
+	$("#sitemodalTerm").find(".modal-body").html(e);
+	$('#sitemodalTerm').on('hidden.bs.modal', function () {
+		$("#sitemodalTerm .modal-content").find(".modal-header").remove()
+	});
+	$("#sitemodalTerm").modal({backdrop: "static"})
+} else {
+	alert(strip_tags(e))
+}
+```
+
+> Mục đích: Khắc phục lỗi bị mất form đăng ký tại block user_button khi ấn vào quy định đăng ký thành viên.
+
+Nếu có
+
+```js
+function login_validForm(a) {
+```
+
+Trong hàm đó tìm
+
+```js
+, $(".form-detail", a).hide()
+```
+
+Thêm sau đó
+
+```js
+, $("#other_form").hide(),
+```
+
+Nếu có 
+
+```js
+function changemail_validForm(a) {
+```
+
+Trong hàm đó tìm
+
+```js
+"ok" == b.input
+```
+
+Thay lại thành
+
+```js
+"ok" == b.status
+```
+
+**Cập nhật lại phần crop ảnh avatar**
+
+Nếu có
+
+```js
+UAV.common
+```
+
+Bên dưới tìm
+
+```js
+var img = document.getElementById(UAV.config.target);
+```
+
+Thêm xuống dưới
+
+```js
+var boxWidth = $('#' + UAV.config.target).innerWidth();
+var boxHeight = Math.round(boxWidth * img.naturalHeight / img.naturalWidth);
+```
+
+Tìm 
+
+```js
+bgOpacity: .3,
+```
+
+Thêm xuống dưới
+
+```js
+boxWidth: boxWidth,
+boxHeight: boxHeight,
+```
+
+Tìm
+
+```js
+var bounds = this.getBounds();
+$('#' + UAV.config.w).val(bounds[0]);
+$('#' + UAV.config.h).val(bounds[1]);
+$('#' + UAV.config.displayDimension).html(bounds[0] + ' x ' + bounds[1]);
+```
+
+Thay lại thành
+
+```js
+$('#' + UAV.config.w).val(boxWidth);
+$('#' + UAV.config.h).val(boxHeight);
+$('#' + UAV.config.displayDimension).html(boxWidth + ' x ' + boxHeight);
+```
