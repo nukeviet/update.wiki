@@ -62,3 +62,17 @@ Thay lại thành
 ```php
 $nv_Cache->setItem($module_name, $cacheFile, $cache, $cacheTTL);
 ```
+
+## Sửa để phù hợp Jquery 3
+
+Tại các đoạn có dạng
+
+```js
+$(window).load(function () {
+```
+
+Thay lại thành
+
+```js
+$(window).on('load', function() {
+```
