@@ -294,6 +294,110 @@ Thay lại thành
 data-content="{CONTENT.hometext_clean}"
 ```
 
+Nếu giao diện của bạn tồn tại `themes/ten-theme/modules/news/theme.php` mở nó
+
+Tìm các đoạn có dạng (khoảng 2)
+
+```php
+$array_row_i['hometext'] = nv_clean60($array_row_i['hometext'], $module_config[$module_name]['tooltip_length'], true);
+```
+
+Thay lại thành
+
+```php
+$array_row_i['hometext_clean'] = nv_clean60(strip_tags($array_row_i['hometext']), $module_config[$module_name]['tooltip_length'], true);
+```
+
+Tìm
+
+```php
+$array_content_i['hometext'] = nv_clean60($array_content_i['hometext'], 200);
+```
+
+Thay lại thành
+
+```php
+$array_content_i['hometext'] = nv_clean60(strip_tags($array_content_i['hometext']), 200);
+```
+
+Tìm 
+
+```php
+if ($module_config[$module_name]['showtooltip']) {
+    $xtpl->assign('TOOLTIP_POSITION', $module_config[$module_name]['tooltip_position']);
+    $array_catpage_i['content'][$index]['hometext'] = nv_clean60($array_catpage_i['content'][$index]['hometext'], $module_config[$module_name]['tooltip_length'], true);
+    $xtpl->parse('main.loopcat.other.tooltip');
+}
+```
+
+Trong đoạn đó xóa
+
+```php
+$array_catpage_i['content'][$index]['hometext'] = nv_clean60($array_catpage_i['content'][$index]['hometext'], $module_config[$module_name]['tooltip_length'], true);
+```
+
+Thêm vào bên dưới đoạn đó
+
+```php
+$xtpl->assign('CONTENT', $array_catpage_i['content'][$index]);
+```
+
+Thêm lên trên đoạn đó
+
+```
+
+$array_catpage_i['content'][$index]['hometext_clean'] = nv_clean60(strip_tags($array_catpage_i['content'][$index]['hometext']), $module_config[$module_name]['tooltip_length'], true);
+$xtpl->assign('CONTENT', $array_catpage_i['content'][$index]);
+```
+
+Tìm
+
+```php
+$related_new_array_i['hometext'] = nv_clean60($related_new_array_i['hometext'], $module_config[$module_name]['tooltip_length'], true);
+```
+
+Thay lại thành
+
+```php
+$related_new_array_i['hometext_clean'] = nv_clean60(strip_tags($related_new_array_i['hometext']), $module_config[$module_name]['tooltip_length'], true);
+```
+
+Tìm
+
+```php
+$related_array_i['hometext'] = nv_clean60($related_array_i['hometext'], $module_config[$module_name]['tooltip_length'], true);
+```
+
+Thanh lại thành
+
+```php
+$related_array_i['hometext_clean'] = nv_clean60(strip_tags($related_array_i['hometext']), $module_config[$module_name]['tooltip_length'], true);
+```
+
+Tìm 
+
+```php
+$topic_array_i['hometext'] = nv_clean60($topic_array_i['hometext'], $module_config[$module_name]['tooltip_length'], true);
+```
+
+Thay lại thành
+
+```php
+$topic_array_i['hometext_clean'] = nv_clean60(strip_tags($topic_array_i['hometext']), $module_config[$module_name]['tooltip_length'], true);
+```
+
+Tìm
+
+```php
+$xtpl->assign('CONTENT', BoldKeywordInStr($value['hometext'], $key) . "...");
+```
+
+Thay lại thành
+
+```php
+$xtpl->assign('CONTENT', BoldKeywordInStr(strip_tags($value['hometext']), $key) . "...");
+```
+
 ### Chỉnh sửa giao diện module users
 
 Nếu giao diện của bạn tồn tại `themes/ten-theme/modules/users`:
