@@ -142,6 +142,20 @@ Thay lại thành
 <link rel="shortcut icon" href="{SITE_FAVICON}">
 ```
 
+### Sửa theme.php do thay đổi autoload class
+
+Mở theme.php tìm 
+
+```php
+new Gfonts
+```
+
+Thay lại thành
+
+```php
+new NukeViet\Client\Gfonts
+```
+
 ### Cập nhật do thay đổi cách thức chuyển đổi giao diện mobile, desktop
 Nếu giao diện của bạn có sử dụng chức năng hỗ trợ chuyển đổi mobile, desktop thì thực hiện hướng dẫn bên dưới, nếu không hãy bỏ qua bước này.
 
