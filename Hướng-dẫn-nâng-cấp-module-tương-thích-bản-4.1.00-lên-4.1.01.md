@@ -73,18 +73,29 @@ if ($global_config['captcha_type'] == 2) {
 
 # Cho phép mỗi module ảo dùng 1 giao diện module riêng (Cùng theme)
 
-Tìm trong code của module
+Tìm trong code của module:
+
+```php
 themes/' . $module_info['template'] . '/modules/' . $module_file
+```
 
-Thay thế bằng
+Thay thế bằng:
+
+```php
 themes/' . $module_info['template'] . '/modules/' . $module_info['module_theme']
+```
 
+Tìm trong code của module:
 
-Tìm trong code của module
+```php
 themes/' . $module_info['template'] . '/images/' . $module_file
+```
 
-Thay thế bằng
+Thay thế bằng:
+
+```php
 themes/' . $module_info['template'] . '/images/' . $module_info['module_theme']
+```
 
 # Tối ưu rewrite cho các module:
 
