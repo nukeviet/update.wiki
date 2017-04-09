@@ -195,3 +195,5 @@ NV_UNICKMIN => $global_config['nv_unickmin']
 NV_UPASSMAX => $global_config['nv_upassmax']
 NV_UPASSMIN => $global_config['nv_upassmin']
 ```
+
+> Chú ý: Nếu các hằng trên dùng trong hàm cần kiểm tra gọi global biến $global_config.
