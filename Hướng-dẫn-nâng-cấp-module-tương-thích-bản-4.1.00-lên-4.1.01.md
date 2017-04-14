@@ -154,6 +154,10 @@ if (!$global_config['rewrite_enable']) {
 }
 ```
 
+Kiểm tra lại những chỗ có dùng biến $rewrite_keys cần thay lại thành biến $global_config['rewrite_enable'] 
+
+> Lưu ý đến ngữ nghĩa khi thay
+
 # Tùy chỉnh giá trị site_title của module và các function của module
 
 > Các module có thể không cần cập nhật, tuy nhiên nếu muốn tùy biến hãy lưu ý:
