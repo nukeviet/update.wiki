@@ -75,9 +75,9 @@ Thay lại thành
 $(window).on('load', function() {
 ```
 
-# Hỗ trợ reCAPTCHA
+## Hỗ trợ reCAPTCHA
 
-## Thêm tùy chọn xuất ra recaptcha:
+### Thêm tùy chọn xuất ra recaptcha:
 
 Tại các chỗ xuất ra captcha trước đó thêm lệnh kiểm tra biến `$global_config['captcha_type']` nếu bằng 2 thì xuất thêm ra reCAPTCHA. Ví dụ
 
@@ -136,7 +136,7 @@ Trong file TPL của module thêm reCAPTCHA
 
 Xem thêm về cách xuất captcha http://wiki.nukeviet.vn/programming4:thematic:captchathemedefault
 
-## Get mã trả về
+### Get mã trả về
 
 Đối với reCAPTCHA, mã trả về sẽ nằm ở khóa `g-recaptcha-response` do đó cần thay đổi ví dụ như sau
 
@@ -148,7 +148,7 @@ if ($global_config['captcha_type'] == 2) {
 }
 ```
 
-# Cho phép mỗi module ảo dùng 1 giao diện module riêng (Cùng theme)
+## Cho phép mỗi module ảo dùng 1 giao diện module riêng (Cùng theme)
 
 Tìm trong code của module:
 
@@ -174,7 +174,7 @@ Thay thế bằng:
 themes/' . $module_info['template'] . '/images/' . $module_info['module_theme']
 ```
 
-# Tối ưu rewrite cho các module:
+## Tối ưu rewrite cho các module:
 
 Chức năng rewrite các module từ trước giờ có thể không cần sửa gì vẫn hoạt động tốt, tuy nhiên để tối ưu nhất các nhà phát triển module cần chú ý tại các form có menthod = GET cần chú ý thay đổi giá trị action.
 
@@ -235,7 +235,7 @@ Kiểm tra lại những chỗ có dùng biến $rewrite_keys cần thay lại t
 
 > Lưu ý đến ngữ nghĩa khi thay
 
-# Tùy chỉnh giá trị site_title của module và các function của module
+## Tùy chỉnh giá trị site_title của module và các function của module
 
 > Các module có thể không cần cập nhật, tuy nhiên nếu muốn tùy biến hãy lưu ý:
 
@@ -265,7 +265,7 @@ $page_title = $module_info['funcs'][$op]['func_site_title'];
 
 Tại những vị trí thích hợp.
 
-# Thay đổi các hằng
+## Thay đổi các hằng
 
 Cần kiểm tra thay thế
 
