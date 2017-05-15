@@ -97,6 +97,52 @@ Thay thế bằng:
 themes/' . $module_info['template'] . '/images/' . $module_info['module_theme']
 ```
 
+
+# Tùy chỉnh giá trị site_title của module và các function của module
+
+> Các module có thể không cần cập nhật, tuy nhiên nếu muốn tùy biến hãy lưu ý:
+
+Thay giá trị
+
+```php
+$page_title = $module_info['custom_title'];
+```
+
+Thành
+
+```php
+$page_title = $module_info['site_title'];
+```
+
+Và 
+
+```php
+$page_title = $module_info['funcs'][$op]['func_custom_title'];
+```
+
+Thành
+
+```php
+$page_title = $module_info['funcs'][$op]['func_site_title'];
+```
+
+Tại những vị trí thích hợp.
+
+# Thay đổi các hằng
+
+Cần kiểm tra thay thế
+
+```php
+DIR_FORUM => $global_config['dir_forum']
+NV_UNICKMAX => $global_config['nv_unickmax']
+NV_UNICKMIN => $global_config['nv_unickmin']
+NV_UPASSMAX => $global_config['nv_upassmax']
+NV_UPASSMIN => $global_config['nv_upassmin']
+```
+
+> Chú ý: Nếu các hằng trên dùng trong hàm cần kiểm tra gọi global biến $global_config.
+
+
 # Tối ưu rewrite cho các module:
 
 Chức năng rewrite các module từ trước giờ có thể không cần sửa gì vẫn hoạt động tốt, tuy nhiên để tối ưu nhất các nhà phát triển module cần chú ý tại các form có menthod = GET cần chú ý thay đổi giá trị action.
@@ -157,47 +203,3 @@ if (!$global_config['rewrite_enable']) {
 Kiểm tra lại những chỗ có dùng biến $rewrite_keys cần thay lại thành biến $global_config['rewrite_enable'] 
 
 > Lưu ý đến ngữ nghĩa khi thay
-
-# Tùy chỉnh giá trị site_title của module và các function của module
-
-> Các module có thể không cần cập nhật, tuy nhiên nếu muốn tùy biến hãy lưu ý:
-
-Thay giá trị
-
-```php
-$page_title = $module_info['custom_title'];
-```
-
-Thành
-
-```php
-$page_title = $module_info['site_title'];
-```
-
-Và 
-
-```php
-$page_title = $module_info['funcs'][$op]['func_custom_title'];
-```
-
-Thành
-
-```php
-$page_title = $module_info['funcs'][$op]['func_site_title'];
-```
-
-Tại những vị trí thích hợp.
-
-# Thay đổi các hằng
-
-Cần kiểm tra thay thế
-
-```php
-DIR_FORUM => $global_config['dir_forum']
-NV_UNICKMAX => $global_config['nv_unickmax']
-NV_UNICKMIN => $global_config['nv_unickmin']
-NV_UPASSMAX => $global_config['nv_upassmax']
-NV_UPASSMIN => $global_config['nv_upassmin']
-```
-
-> Chú ý: Nếu các hằng trên dùng trong hàm cần kiểm tra gọi global biến $global_config.
