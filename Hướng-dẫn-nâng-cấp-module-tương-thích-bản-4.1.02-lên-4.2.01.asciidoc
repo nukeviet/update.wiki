@@ -1,0 +1,62 @@
+Các module đang hoạt động trên NukeViet 4.1.02 nếu không cập nhật gì vẫn sẽ hoạt động bình thường trên NukeViet 4.2.01. Các hướng dẫn dưới đây nhằm giúp module tối ưu nhất có thể trên NukeViet 4.2.01.
+
+### Sử dụng hàm nv_redirect_location
+
+Tìm kiếm trong module các phần có dạng:
+
+```
+header('location...
+die();
+```
+
+Thay thế bằng:
+
+```
+nv_redirect_location(...
+```
+
+### Sử dụng hàm nv_jsonOutput
+
+Ví dụ, thay vì viết:
+
+```php
+die(json_encode(array(
+    'status' => 'error',
+    'input' => $field_input_name,
+    'mess' => sprintf($lang_module['field_match_type_error'], $row_f['title'])
+)));
+```
+
+Nên viết lại thành:
+
+```php
+nv_jsonOutput(array(
+    'status' => 'error',
+    'input' => $field_input_name,
+    'mess' => sprintf($lang_module['field_match_type_error'], $row_f['title'])
+));
+```
+
+Tìm trong code module để thay thế theo như trên.
+
+### Sử dụng hàm nv_htmlOutput
+
+Thay ví lúc trước viết `die("Noi dung");` hoặc `exit("Noi dung");`
+
+Nên chuyển sang viết `nv_htmlOutput("Noi dung");`
+
+### Cập nhật class Upload
+
+Tìm đến đoạn:
+
+```php
+$upload = new NukeViet\Files\Upload
+```
+
+Thêm xuống duới dòng sau:
+
+```php
+$upload->setLanguage($lang_global);
+```
+
+> Nếu không làm việc này module vẫn chạy, nhưng nếu có lỗi thì ngôn ngữ báo lỗi của phần upload sẽ là tiếng Anh
