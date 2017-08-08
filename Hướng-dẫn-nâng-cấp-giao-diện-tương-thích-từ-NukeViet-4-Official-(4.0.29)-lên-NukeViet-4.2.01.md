@@ -39,6 +39,82 @@ Thay lại thành
         }
 ```
 
+Nếu cần tùy chỉnh giao diện báo lỗi (lỗi 404, lỗi 403, 500...) bạn có thể tùy chỉnh như sau (không bắt buộc):
+
+Thêm vào cuối file theme.php:
+
+```php
+/**
+ *  nv_error_theme()
+ *
+ * @param string $title
+ * @param string $content
+ * @param integer $code
+ */
+function nv_error_theme($title, $content, $code)
+{
+    nv_info_die($title, $title, $content, $code);
+}
+```
+
+> Thay dòng `nv_info_die($title, $title, $content, $code);` bằng code để thiết lập giao diện.
+
+Để tùy chỉnh giao diện gửi email đi bạn có thể thực hiện như sau (không bắt buộc)
+
+Thêm vào file theme.php:
+
+```php
+/**
+ *  nv_mailHTML()
+ *
+ * @param string $title
+ * @param string $content
+ * @param string $footer
+ */
+function nv_mailHTML($title, $content, $footer='')
+{
+    global $global_config, $lang_global;
+    $xtpl = new XTemplate('mail.tpl', NV_ROOTDIR . '/themes/default/system');
+    $xtpl->assign('SITE_URL', NV_MY_DOMAIN);
+    $xtpl->assign('GCONFIG', $global_config);
+    $xtpl->assign('LANG', $lang_global);
+    $xtpl->assign('MESSAGE_TITLE', $title);
+    $xtpl->assign('MESSAGE_CONTENT', $content);
+    $xtpl->assign('MESSAGE_FOOTER', $footer);
+    $xtpl->parse('main');
+    return $xtpl->text('main');
+}
+```
+
+Copy file `themes/default/system/mail.tpl` sang giao diện của bạn: `themes/ten-theme/system/mail.tpl`
+
+# Cập nhật các block của giao diện:
+
+Kiểm tra lại giao diện của bạn có sử dụng các block riêng (Các block trong themes/ten-theme/blocks) lấy dữ liệu từ module banners không, nếu có cần chú ý thay đổi lại link khi click vào quảng cáo như sau:
+
+Phiên bản trước link có dạng:
+
+```php
+$banners['link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=banners&amp;' . NV_OP_VARIABLE . '=click&amp;id=' . $banners['id'];
+```
+
+Phiên bản này link có dạng:
+
+```php
+$banners['link'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=banners&amp;' . NV_OP_VARIABLE . '=click&amp;id=' . $banners['id'] . '&amp;s=' . md5($banners['id'] . NV_CHECK_SESSION);
+```
+
+# Cập nhật info_die.tpl
+
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/system/info_die.tpl` mở lên kiểm tra nếu có thì xóa đoạn code sau:
+
+```html
+		<!--[if lt IE 9]>
+		<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/html5shiv.js"></script>
+		<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/respond.min.js"></script>
+		<![endif]-->
+```
+
 # JS của giao diện chính
 
 Tìm file xử lý javascript chính của giao diện (ví dụ `themes/ten-giao-dien/js/main.js`) cập nhật theo hướng sau:
