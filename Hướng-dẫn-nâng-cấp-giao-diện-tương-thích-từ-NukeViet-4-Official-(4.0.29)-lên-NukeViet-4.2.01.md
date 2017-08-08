@@ -16,11 +16,11 @@ Nếu giao diện sử dụng Bootstrap riêng cần cập nhật tối thiểu 
 
 # Bổ sung giao diện module xác thực hai bước (two-step-verification)
 
-Nếu bạn cần chỉnh sửa giao diện module two-step-verification theo phong cách riêng hãy bổ sung giao diện này vào giao diện bạn sử dụng.
+Nếu bạn cần chỉnh sửa giao diện module two-step-verification theo phong cách riêng hãy bổ sung giao diện này vào giao diện bạn sử dụng nếu không thực hiện hệ thống tự lấy từ giao diện mặc định.
 
 # Chỉnh sửa theme.php
 
-Mở themes/ten-theme/theme.php tìm 
+Mở themes/ten-theme/theme.php: 
 
 Tìm 
 
@@ -293,7 +293,7 @@ Thành:
     });
 ```
 
-Bổ sung thao tác xử lý sau khi load:
+Bổ sung thao tác xử lý sau khi load trang (sau khi load tức đặt sau `$(window).on('load', function() {`):
 
 ```js
     if (typeof nv_is_recaptcha != "undefined" && nv_is_recaptcha && nv_recaptcha_elements.length > 0) {
@@ -306,7 +306,7 @@ Bổ sung thao tác xử lý sau khi load:
     }
 ```    
 
-# Cập nhật giao diện module banners
+# Cập nhật giao diện module banners:
 
 Nếu giao diện của bạn có tồn tại `themes/ten-giao-dien/modules/banners` thì thực hiện các bước dưới đây:
 
@@ -334,34 +334,10 @@ Thêm xuống dưới:
     <!-- END: bannerhtml -->
 ```
 
- Cập nhật logininfo.tpl
+Trong thư mục themes/ten-theme/modules/banners xóa các file thừa cledit.tpl, clientinfo.tpl, clinfo.tpl, logininfo.tpl.
+Đối chiếu với giao diện mặc định để sửa các file: home.tpl, addads.tpl, stats.tpl do có nhiều thay đổi.
 
-Mở themes/ten-giao-dien/modules/banners/logininfo.tpl:
-
-Tìm:
-
-```html
-		<!-- END: captcha -->
-```
-
-Thêm xuống dưới:
-
-```html
-        <!-- BEGIN: recaptcha -->
-        <div class="form-group">
-            <label class="col-sm-6 control-label">{N_CAPTCHA}:</label>
-            <div class="col-xs-24">
-                <div class="nv-recaptcha-default"><div id="{RECAPTCHA_ELEMENT}"></div></div>
-                <script type="text/javascript">
-                nv_recaptcha_elements.push({
-                    id: "{RECAPTCHA_ELEMENT}",
-                    btn: $('[type="button"]', $('#{RECAPTCHA_ELEMENT}').parent().parent().parent().parent().parent())
-                })
-                </script>
-            </div>
-        </div>
-        <!-- END: recaptcha -->
-```
+> Chú ý: Banners là một module rất ít tùy biến do đó bạn có thể chép đè các file home.tpl, addads.tpl, stats.tpl từ giao diện mặc định sang rồi sửa giao diện nếu thấy chưa hợp lý.
 
 # Cập nhật giao diện module comment
 
@@ -1008,7 +984,7 @@ Thay lại thành:
 
 ```
 
- Cập nhật viewcat_grid.tpl
+Cập nhật viewcat_grid.tpl
 
 Mở themes/ten-giao-dien/modules/news/viewcat_grid.tpl:
 
@@ -1061,7 +1037,19 @@ Thay lại thành:
 
 ```
 
- Cập nhật viewcat_list.tpl
+Tìm:
+
+```html
+$(window).load(function(){
+```
+
+Nếu có sửa lại thành:
+
+```html
+$(window).on('load', function() {
+```
+
+Cập nhật viewcat_list.tpl
 
 Mở themes/ten-giao-dien/modules/news/viewcat_list.tpl:
 
@@ -1502,7 +1490,11 @@ Nếu giao diện của bạn có tồn tại `themes/ten-giao-dien/js/users.js`
 
 Nếu giao diện của bạn có tồn tại `themes/ten-giao-dien/modules/users/theme.php` thì đối chiếu với file `modules/users/theme.php` để sửa đổi.
 
- Cập nhật avatar.tpl
+Đối chiếu với giao diện mặc định để sửa các file sau do có rất nhiều thay đổi: info.tpl, register_form.tpl
+
+> Khuyến nghị: Chụp lại ảnh giao diện của các phần tương ứng sau đó chép đè các file trên từ giao diện mặc định sau đó chỉnh lại giao diện cho giống ban đầu.
+
+Cập nhật avatar.tpl
 
 Mở themes/ten-giao-dien/modules/users/avatar.tpl:
 
@@ -1541,7 +1533,7 @@ Thay lại thành:
 
 ```
 
- Cập nhật block.login.tpl
+Cập nhật block.login.tpl
 
 Mở themes/ten-giao-dien/modules/users/block.login.tpl:
 
@@ -1570,7 +1562,7 @@ Thay lại thành:
 
 ```
 
- Cập nhật block.user_button.tpl
+Cập nhật block.user_button.tpl
 
 Mở themes/ten-giao-dien/modules/users/block.user_button.tpl:
 
@@ -1587,7 +1579,7 @@ Thay lại thành:
 
 ```
 
- Cập nhật confirm.tpl
+Cập nhật confirm.tpl
 
 Mở themes/ten-giao-dien/modules/users/confirm.tpl:
 
@@ -1628,24 +1620,7 @@ Thêm xuống dưới
 
 ```
 
- Cập nhật info.tpl
-
-Mở themes/ten-giao-dien/modules/users/info.tpl:
-
-Tìm khoảng dòng 13:
-
-```html
-        <!-- BEGIN: edit_password --><li class="{PASSWORD_ACTIVE}"><a data-toggle="tab" data-location="{EDITINFO_FORM}/password" href="#edit_password">{LANG.edit_password}</a></li><!-- END: edit_password -->
-```
-
-Thêm xuống dưới:
-
-```html
-        <!-- BEGIN: 2step --><li><a href="{URL_2STEP}">{LANG.2step_status}</a></li><!-- END: 2step -->
-
-```
-
- Cập nhật login_form.tpl
+Cập nhật login_form.tpl
 
 Mở `themes/ten-theme/modules/users/login_form.tpl` đối chiếu với `themes/default/modules/users/login_form.tpl` để chỉnh sửa phù hợp do có nhiều thay đổi.
 
@@ -1689,7 +1664,7 @@ Thêm xuống dưới:
                 <!-- END: recaptcha -->
 ```
 
- Cập nhật lostpass_form.tpl
+Cập nhật lostpass_form.tpl
 
 Tìm:
 
@@ -1715,7 +1690,10 @@ Thêm xuống dưới
             <!-- BEGIN: recaptcha -->
             <div class="form-group">
                 <div class="middle text-right clearfix">
-                    <div class="nv-recaptcha-default"><div id="{RECAPTCHA_ELEMENT}"></div></div>
+                    <div class="nv-recaptcha-default">
+                        <div id="{RECAPTCHA_ELEMENT}"></div>
+                        <input type="hidden" value="" name="gcaptcha_session"/>
+                    </div>
                     <script type="text/javascript">
                     nv_recaptcha_elements.push({
                         id: "{RECAPTCHA_ELEMENT}",
@@ -1755,65 +1733,7 @@ Thêm xuống dưới:
                 <!-- END: recaptcha -->
 ```
 
- Cập nhật register_form.tpl
-
-Mở themes/ten-giao-dien/modules/users/register_form.tpl:
-
-Tìm:
-
-```html
-    	<!-- BEGIN: agreecheck -->
-        <div>
-            <div>
-                <div class="form-group text-center check-box required" data-mess="">
-                    <input type="checkbox" name="agreecheck" value="1" class="fix-box" onclick="validErrorHidden(this,3);"/>{LANG.accept2} <a onclick="usageTermsShow('{LANG.usage_terms}');" href="javascript:void(0);"><span class="btn btn-default btn-xs">{LANG.usage_terms}</span></a>
-                </div>
-            </div>
-        </div>
-        <!-- END: agreecheck -->
-```
-
-Di chuyển lên trên thành phần:
-
-```html
-    	<!-- BEGIN:reg_captcha -->
-        <div class="form-group">
-            <div class="middle text-center clearfix">
-                <img class="captchaImg display-inline-block" src="{SRC_CAPTCHA}" width="{GFX_WIDTH}" height="{GFX_HEIGHT}" alt="{N_CAPTCHA}" title="{N_CAPTCHA}" />
-				<em class="fa fa-pointer fa-refresh margin-left margin-right" title="{CAPTCHA_REFRESH}" onclick="change_captcha('.rsec');"></em>
-				<input type="text" style="width:100px;" class="rsec required form-control display-inline-block" name="nv_seccode" value="" maxlength="{GFX_MAXLENGTH}" placeholder="{GLANG.securitycode}" data-pattern="/^(.){{GFX_MAXLENGTH},{GFX_MAXLENGTH}}$/" onkeypress="validErrorHidden(this);" data-mess="{GLANG.securitycodeincorrect}" />
-            </div>
-        </div>
-    	<!-- END: reg_captcha -->
-```
-
-Tìm:
-
-```html
-    	<!-- END: reg_captcha -->
-```
-
-Thêm xuống dưới:
-
-```html
-        <!-- BEGIN: reg_recaptcha -->
-        <div class="form-group">
-            <div class="middle text-center clearfix">
-                <div class="nv-recaptcha-default"><div id="{RECAPTCHA_ELEMENT}" data-toggle="recaptcha"></div></div>
-                <script type="text/javascript">
-                nv_recaptcha_elements.push({
-                    id: "{RECAPTCHA_ELEMENT}",
-                    btn: $('[type="submit"]', $('#{RECAPTCHA_ELEMENT}').parent().parent().parent().parent()),
-                    pnum: 4,
-                    btnselector: '[type="submit"]'
-                })
-                </script>
-            </div>
-        </div>
-        <!-- END: reg_recaptcha -->
-```
-
- Cập nhật userinfo.tpl
+Cập nhật userinfo.tpl
 
 Mở themes/ten-giao-dien/modules/users/userinfo.tpl:
 
