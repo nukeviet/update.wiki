@@ -285,7 +285,7 @@ $page_title = $module_info['funcs'][$op]['func_site_title'];
 
 Tại những vị trí thích hợp.
 
-### Sử dụng hàm nv_redirect_location
+## Sử dụng hàm nv_redirect_location
 
 Tìm kiếm trong module các phần có dạng:
 
@@ -300,7 +300,7 @@ Thay thế bằng:
 nv_redirect_location(...
 ```
 
-### Sử dụng hàm nv_jsonOutput
+## Sử dụng hàm nv_jsonOutput
 
 Ví dụ, thay vì viết:
 
@@ -324,13 +324,13 @@ nv_jsonOutput(array(
 
 Tìm trong code module để thay thế theo như trên.
 
-### Sử dụng hàm nv_htmlOutput
+## Sử dụng hàm nv_htmlOutput
 
 Thay ví lúc trước viết `die("Noi dung");` hoặc `exit("Noi dung");`
 
 Nên chuyển sang viết `nv_htmlOutput("Noi dung");`
 
-### Cập nhật class Upload
+## Cập nhật class Upload
 
 Tìm đến đoạn:
 
