@@ -1,5 +1,9 @@
 # Phần bắt buộc (hoặc rất quan trọng) phải thực hiện:
 
+## Kiểm tra lại biến global
+
+Kiểm tra trong file admin.menu.php của module nếu có sử dụng biến `$nv_Cache` cần gọi global biến này
+
 ## Chức năng comment của hệ thống
 
 Nếu module có sử dụng chức năng comment của hệ thống, cần thêm hai cấu hình `perpagecomm` và `timeoutcomm` bằng cách thêm vào file action:
