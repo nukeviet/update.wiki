@@ -1,4 +1,10 @@
-Các module đang hoạt động trên NukeViet 4.1.02 nếu không cập nhật gì vẫn sẽ hoạt động bình thường trên NukeViet 4.2.01. Các hướng dẫn dưới đây nhằm giúp module tối ưu nhất có thể trên NukeViet 4.2.01.
+## Các phần quan trọng:
+
+Kiểm tra trong file admin.menu.php của module nếu có sử dụng biến `$nv_Cache` cần gọi global biến này
+
+## Các phần nên làm:
+
+> Các phần dưới đây có thể không làm module vẫn chạy được.
 
 ### Sử dụng hàm nv_redirect_location
 
