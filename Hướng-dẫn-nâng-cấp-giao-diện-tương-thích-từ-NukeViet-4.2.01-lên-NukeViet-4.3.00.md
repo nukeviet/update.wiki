@@ -600,6 +600,48 @@ Thêm xuống dưới:
 
 Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/page/` thì thực hiện các công việc dưới đây:
 
+## Cập nhật theme.php
+
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/modules/page/theme.php` thì mở nó ra chỉnh sửa như sau:
+
+Tìm:
+
+```php
+    global $module_name, $lang_global, $module_info, $meta_property, $client_info, $page_config;
+
+    $xtpl = new XTemplate('main.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_info['module_theme']);
+```
+
+Thay lại thành:
+
+```php
+    global $module_name, $lang_module, $lang_global, $module_info, $meta_property, $client_info, $page_config;
+
+    $xtpl = new XTemplate('main.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_info['module_theme']);
+    $xtpl->assign('LANG', $lang_module);
+```
+
+Tìm:
+
+```php
+        $xtpl->parse('main.adminlink');
+    }
+```
+
+Thay lại thành:
+
+```php
+        $xtpl->parse('main.adminlink');
+
+        // Hiển thị cảnh báo cho người quản trị nếu bài ngưng hoạt động
+        if (!$row['status']) {
+            $xtpl->parse('main.warning');
+        }
+    } elseif (!$row['status']) {
+        nv_redirect_location(NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=' . $module_name);
+    }
+```
+
 ## Cập nhật main.tpl
 
 Mở file `themes/ten-theme/modules/page/main.tpl` chỉnh sửa như sau:
