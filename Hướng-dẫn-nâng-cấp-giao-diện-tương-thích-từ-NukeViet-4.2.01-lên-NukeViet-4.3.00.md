@@ -49,3 +49,164 @@ Thành
 ```html
 $(a).css("z-index", "9998").datepicker('show');
 ```
+
+# Cập nhật giao diện module news
+
+Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/news/` thì thực hiện các công việc dưới đây:
+
+## Cập nhật CSS
+
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/css/news.css` thì mở nó ra thêm xuống dưới cùng
+
+```css
+
+.news-download-file {
+    margin-top: -6px;
+}
+
+.news-download-file .list-group-item:first-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.news-download-file .list-group-item .badge {
+    float: right;
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 22px;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    background-color: #5cb85c;
+    border-radius: 15px;
+}
+
+.news-download-file .list-group-item .badge a {
+    color: #fff;
+}
+
+h3.newh3 {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-bottom-color: #CCCCCC;
+    font-size: 20px;
+    line-height: 25px;
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+    padding-top: 10px;
+    margin-top: 0px;
+    color: #02659d;
+}
+```
+
+# Cập nhật JS
+
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/js/news.js` thì mở nó ra thêm xuống dưới cùng
+
+```js
+$(function() {
+    $('[data-toggle="collapsepdf"]').each(function() {
+        $('#' + $(this).attr('id')).on('shown.bs.collapse', function() {
+            $(this).find('iframe').attr('src', $(this).data('src'));
+        });
+    });
+    $('[data-toggle="newsattachimage"]').click(function(e) {
+        e.preventDefault();
+        modalShow('', '<div class="text-center"><img src="' + $(this).data('src') + '" style="max-width:auto;"/></div>');
+    });
+});
+```
+
+## Cập nhật content.tpl
+
+Mở file `themes/ten-theme/modules/news/content.tpl` chỉnh sửa như sau:
+
+Tìm
+
+```html
+	<div class="form-group">
+		<label class="col-sm-4 control-label">{LANG.alias}</label>
+		<div class="col-sm-20">
+			<input type="text" class="form-control pull-left" name="alias" id="idalias" value="{DATA.alias}" maxlength="255" style="width: 94%;" />
+			<em class="fa fa-refresh pull-right" style="cursor: pointer; vertical-align: middle; margin: 9px 0 0 4px" onclick="get_alias('{OP}');" alt="Click">&nbsp;</em>
+		</div>
+	</div>
+```
+
+Thêm lên trên:
+
+```html
+    <!-- BEGIN: alias -->
+```
+
+Thêm xuống dưới:
+
+```html
+    <!-- END: alias -->
+```
+
+Tìm:
+
+```html
+	<div class="form-group">
+		<label class="col-sm-4 control-label">{LANG.content_homeimg}</label>
+```
+
+Thêm lên trên:
+
+```html
+    
+    <!-- BEGIN: layout_func -->
+	<div class="form-group">
+		<label class="col-sm-4 control-label">{LANG.pick_layout}</label>
+		<div class="col-sm-20">
+			<select name="layout_func" class="form-control">
+				<option value="">{LANG.default_layout}</option>
+				<!-- BEGIN: loop -->
+				<option value="{LAYOUT_FUNC.key}"{LAYOUT_FUNC.selected}>{LAYOUT_FUNC.key}</option>
+				<!-- END: loop -->
+			</select>
+		</div>
+	</div>
+    <!-- END: layout_func -->
+```
+
+Tìm và xóa đoạn:
+
+```html
+	<div class="form-group">
+		<label class="col-sm-4 control-label">{LANG.imgposition}</label>
+		<div class="col-sm-20">
+			<select name="imgposition" class="form-control">
+				<!-- BEGIN: imgposition -->
+				<option value="{DATAIMGOP.value}"{DATAIMGOP.selected}>{DATAIMGOP.title}</option>
+				<!-- END: imgposition -->
+			</select>
+		</div>
+	</div>
+```
+
+Tìm:
+
+```html
+			<input maxlength="255" value="{DATA.author}" name="author" type="text" class="form-control" />
+		</div>
+	</div>
+```
+
+Thêm xuống dưới:
+
+```html
+
+	<div class="form-group">
+		<label class="col-sm-4 control-label">{LANG.content_keywords}</label>
+		<div class="col-sm-20">
+			<input maxlength="255" value="{DATA.keywords}" name="keywords" type="text" class="form-control" />
+		</div>
+	</div>
+```
+
