@@ -60,39 +60,111 @@ Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/u
 
 ## Cập nhật JS
 
-Nếu giao diện của bạn tồn tại file `themes/ten-theme/js/users.js` thì mở nó ra thêm xuống dưới cùng
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/js/users.js` thì mở nó ra sửa:
 
-Sửa 
-
-```html
+```js
 $(a).css("z-index", "1000").datepicker('show');
 ```
 
-Thành
+Thành:
 
-```html
+```js
 $(a).css("z-index", "9998").datepicker('show');
 ```
 
+## Cập nhật ajax_login.tpl
 
+Mở file `themes/ten-theme/modules/users/ajax_login.tpl` chỉnh sửa như sau:
 
-themes\default\modules\users\login_form.tpl
+Tìm:
 
-Sửa
+```html
+<link type="text/css" href="{NV_BASE_SITEURL}themes/default/css/users.css" rel="stylesheet" />
+<script src="{NV_BASE_SITEURL}themes/default/js/users.js"></script>
+```
+
+Thay lại thành
+
+```html
+<link type="text/css" href="{NV_BASE_SITEURL}themes/{TEMPLATE}/css/users.css" rel="stylesheet" />
+<script src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/users.js"></script>
+```
+
+## Cập nhật block.login.tpl
+
+Mở file `themes/ten-theme/modules/users/block.login.tpl` chỉnh sửa như sau:
+
+Tìm:
+
+```html
+<script src="{NV_BASE_SITEURL}themes/default/js/users.js"></script>
+```
+
+Thay lại thành:
+
+```html
+<script src="{NV_BASE_SITEURL}themes/{BLOCK_THEME}/js/users.js"></script>
+```
+
+Tìm:
+
+```html
+<script src="{NV_BASE_SITEURL}themes/default/js/users.js"></script>
+```
+
+Thay lại thành:
+
+```html
+<script src="{NV_BASE_SITEURL}themes/{BLOCK_THEME}/js/users.js"></script>
+```
+
+## Cập nhật block.user_button.tpl
+
+Mở file `themes/ten-theme/modules/users/block.user_button.tpl` chỉnh sửa như sau:
+
+Tìm:
+
+```html
+<script src="{NV_BASE_SITEURL}themes/default/js/users.js"></script>
+```
+
+Thay lại thành:
+
+```html
+<script src="{NV_BASE_SITEURL}themes/{BLOCK_THEME}/js/users.js"></script>
+```
+
+## Cập nhật login_form.tpl
+
+Mở file `themes/ten-theme/modules/users/login_form.tpl` chỉnh sửa như sau:
+
+Tìm:
 
 ```html
 <a href="#" onclick="modalShowByObj('#guestReg_{BLOCKID}')">{GLANG.register}</a>
 ```
 
-Thành
+Thay lại thành:
 
 ```html
 <a href="#" onclick="modalShowByObj('#guestReg_{BLOCKID}', 'recaptchareset')">{GLANG.register}</a>
 ```
 
-themes\default\js\users.js
+Tìm: 
 
+```html
+      		<a title="{LANG.login_with} {OPENID.title}" href="{OPENID.href}" class="openid margin-right" onclick="return openID_load(this);"><img alt="{OPENID.title}" title="{OPENID.title}" src="{OPENID.img_src}" width="{OPENID.img_width}" height="{OPENID.img_height}" /></a>
+      		<!-- END: server -->
+```
 
+Thay lại thành
+
+```html
+            <div class="btn-group m-bottom">
+                <button class="btn openid-{OPENID.server} disabled"><i class="fa fa-{OPENID.icon}" style="width: 15px">&nbsp;</i></button> <a class="btn openid-{OPENID.server}" href="{OPENID.href}" onclick="return openID_load(this);" style="width: 175px">{LANG.login_with} {OPENID.title}</a>
+            </div>
+            <!-- END: server -->
+```
 
 # Cập nhật giao diện module news
 
