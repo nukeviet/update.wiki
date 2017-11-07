@@ -157,6 +157,60 @@ Nếu giao diện của bạn tồn tại file `themes/ten-theme/css/users.css` 
 }
 ```
 
+## Cập nhật theme.php
+
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/modules/users/theme.php` thì mở nó ra chỉnh sửa như sau:
+
+Tìm:
+
+```php
+                if ($row['field'] == 'birthday') {
+                    $row['value'] = (empty($row['value'])) ? '' : date('d/m/Y', $row['value']);
+```
+
+Thêm xuống dưới:
+
+```php
+                    $datepicker = true;
+```
+
+Tìm:
+
+```php
+    $xtpl->assign('USER_LOGIN', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=login');
+    $xtpl->assign('USER_LOSTPASS', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=lostpass');
+    $xtpl->assign('LANG', $lang_module);
+    $xtpl->assign('GLANG', $lang_global);
+```
+
+Thêm xuống dưới:
+
+```php
+    $xtpl->assign('TEMPLATE', $module_info['template']);
+```
+
+Tìm:
+
+```php
+    if (defined('NV_OPENID_ALLOWED')) {
+        $assigns = array();
+```
+
+Thêm xuống dưới:
+
+```php
+        $icons = array(
+            'google' => 'google-plus',
+            'facebook' => 'facebook'
+        );
+```
+
+Tìm:
+
+```php
+
+```
+
 ## Cập nhật ajax_login.tpl
 
 Mở file `themes/ten-theme/modules/users/ajax_login.tpl` chỉnh sửa như sau:
