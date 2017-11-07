@@ -54,7 +54,7 @@ Cần sửa lại thành:
 ...
 ```
 
-# Sửa giao diện module users
+# Cập nhật giao diện module users
 
 Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/users/` thì thực hiện các công việc dưới đây:
 
@@ -495,3 +495,24 @@ Thêm xuống dưới:
 
 ```
 
+# Cập nhật giao diện module comment
+
+Module này hiện chúng tôi ghi nhận hầu như chưa có trường hợp chỉnh sửa giao diện, nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/comment/` thì:
+
+- Nếu chắc chắn bạn đã có tùy biến giao diện hãy đối chiếu với giao diện mặc định để sửa các file sau:
+
+```
+- themes/ten-theme/js/comment.js
+- themes/ten-theme/modules/comment/comment.tpl
+- themes/ten-theme/modules/comment/main.tpl
+```
+
+- Nếu vô tình bạn xây dựng giao diện và copy từ giao diện mặc định mà không tùy biến gì hãy xóa các file và thư mục sau:
+
+```
+File:
+- themes/ten-theme/js/comment.js
+- themes/ten-theme/css/comment.css
+Thư mục:
+- themes/ten-theme/modules/comment/
+```
