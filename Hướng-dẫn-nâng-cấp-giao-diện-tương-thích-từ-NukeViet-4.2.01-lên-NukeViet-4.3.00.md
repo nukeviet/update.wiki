@@ -56,6 +56,26 @@ Cần sửa lại thành:
 
 # Sửa giao diện module users
 
+Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/users/` thì thực hiện các công việc dưới đây:
+
+## Cập nhật JS
+
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/js/users.js` thì mở nó ra thêm xuống dưới cùng
+
+Sửa 
+
+```html
+$(a).css("z-index", "1000").datepicker('show');
+```
+
+Thành
+
+```html
+$(a).css("z-index", "9998").datepicker('show');
+```
+
+
+
 themes\default\modules\users\login_form.tpl
 
 Sửa
@@ -72,17 +92,7 @@ Thành
 
 themes\default\js\users.js
 
-Sửa 
 
-```html
-$(a).css("z-index", "1000").datepicker('show');
-```
-
-Thành
-
-```html
-$(a).css("z-index", "9998").datepicker('show');
-```
 
 # Cập nhật giao diện module news
 
