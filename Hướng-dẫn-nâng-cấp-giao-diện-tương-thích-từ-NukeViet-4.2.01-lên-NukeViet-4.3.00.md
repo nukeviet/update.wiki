@@ -376,6 +376,77 @@ $(function() {
 });
 ```
 
+## Cập nhật theme.php
+
+Nếu giao diện của bạn tồn tại file `themes/ten-theme/modules/news/theme.php` thì mở nó ra chỉnh sửa như sau:
+
+Thêm vào cuối file:
+
+```php
+
+/**
+ * nv_theme_viewpdf()
+ *
+ * @param mixed $file_url
+ * @return
+ */
+function nv_theme_viewpdf($file_url)
+{
+    global $lang_module, $lang_global;
+    $xtpl = new XTemplate('viewer.tpl', NV_ROOTDIR . '/' . NV_ASSETS_DIR . '/js/pdf.js');
+    $xtpl->assign('LANG', $lang_module);
+    $xtpl->assign('GLANG', $lang_global);
+    $xtpl->assign('PDF_JS_DIR', NV_BASE_SITEURL . NV_ASSETS_DIR . '/js/pdf.js/');
+    $xtpl->assign('PDF_URL', $file_url);
+    $xtpl->parse('main');
+    return $xtpl->text('main');
+}
+```
+
+Tìm:
+
+```php
+                    if ($global_array_cat[$catid_i]['inhome'] == 1) {
+```
+
+Thay lại thành:
+
+```php
+                    if ($global_array_cat[$catid_i]['status'] == 1) {
+```
+
+Tìm:
+
+```php
+    if (! empty($news_contents['post_name'])) {
+        $xtpl->parse('main.post_name');
+    }
+
+```
+
+Thêm xuống dưới:
+
+```php
+    if (!empty($news_contents['files'])) {
+        foreach ($news_contents['files'] as $file) {
+            $xtpl->assign('FILE', $file);
+
+            if ($file['ext'] == 'pdf') {
+                $xtpl->parse('main.files.loop.show_quick_viewpdf');
+                $xtpl->parse('main.files.loop.content_quick_viewpdf');
+            } elseif (preg_match('/^png|jpe|jpeg|jpg|gif|bmp|ico|tiff|tif|svg|svgz$/', $file['ext'])) {
+                $xtpl->parse('main.files.loop.show_quick_viewimg');
+            } else {
+                $xtpl->parse('main.files.loop.show_quick_viewpdf');
+                $xtpl->parse('main.files.loop.content_quick_viewdoc');
+            }
+            $xtpl->parse('main.files.loop');
+        }
+        $xtpl->parse('main.files');
+    }
+
+```
+
 ## Cập nhật content.tpl
 
 Mở file `themes/ten-theme/modules/news/content.tpl` chỉnh sửa như sau:
