@@ -1,3 +1,37 @@
+# Cập nhật theme.php
+
+Mở `themes/ten-theme/theme.php` lên chỉnh sửa như sau:
+
+Thêm vào dòng gọi global biến `$nv_plugin_area`. Ví dụ tìm:
+
+```php
+    global $home, $array_mod_title, $lang_global, $global_config, $site_mods, $module_name, $module_info, $op_file, $mod_title, $my_head, $my_footer, $client_info, $module_config, $op;
+```
+
+Thay lại thành:
+
+```php
+    global $home, $array_mod_title, $lang_global, $global_config, $site_mods, $module_name, $module_info, $op_file, $mod_title, $my_head, $my_footer, $client_info, $module_config, $op, $nv_plugin_area;
+```
+
+Tìm:
+
+```php
+    $xtpl = new XTemplate($layout_file, NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/layout');
+```
+
+Thêm lên trên:
+
+```php
+    if (isset($nv_plugin_area[4])) {
+        // Kết nối với các plugin sau khi xây dựng nội dung module
+        foreach ($nv_plugin_area[4] as $_fplugin) {
+            include NV_ROOTDIR . '/includes/plugin/' . $_fplugin;
+        }
+    }
+
+```
+
 # Cập nhật các block giao diện có cấu hình block
 
 Lúc trước khi xuất ra HTML, phần cấu hình block thường viết dạng
