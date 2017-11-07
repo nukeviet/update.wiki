@@ -210,3 +210,87 @@ Thêm xuống dưới:
 	</div>
 ```
 
+## Cập nhật detail.tpl
+
+Mở file `themes/ten-theme/modules/news/detail.tpl` chỉnh sửa như sau:
+
+Tìm:
+
+```html
+			{DETAIL.bodyhtml}
+		</div>
+```
+
+Thêm xuống dưới:
+
+```html
+		<!-- BEGIN: files -->
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <i class="fa fa-download fa-fw"></i><strong>{LANG.files}</strong>
+            </div>
+    		<div class="list-group news-download-file">
+    		    <!-- BEGIN: loop -->
+    		    <div class="list-group-item">
+    		        <!-- BEGIN: show_quick_viewpdf -->
+                    <span class="badge">
+                        <a role="button" data-toggle="collapse" href="#pdf{FILE.key}" aria-expanded="false" aria-controls="pdf{FILE.key}">
+                            <i class="fa fa-file-pdf-o" data-rel="tooltip" data-content="{LANG.quick_view_pdf}"></i>
+                        </a>
+                    </span>
+                    <!-- END: show_quick_viewpdf -->
+    		        <!-- BEGIN: show_quick_viewimg -->
+                    <span class="badge">
+                        <a href="javascript:void(0)" data-src="{FILE.src}" data-toggle="newsattachimage">
+                            <i class="fa fa-file-image-o" data-rel="tooltip" data-content="{LANG.quick_view_pdf}"></i>
+                        </a>
+                    </span>
+                    <!-- END: show_quick_viewimg -->
+    		        <a href="{FILE.url}" title="{FILE.titledown}{FILE.title}">{FILE.titledown}: <strong>{FILE.title}</strong></a>
+    		        <!-- BEGIN: content_quick_viewpdf -->
+    		        <div class="clearfix"></div>
+    		        <div class="collapse" id="pdf{FILE.key}" data-src="{FILE.urlpdf}" data-toggle="collapsepdf">
+    		            <div class="well margin-top">
+    		                <iframe frameborder="0" height="600" scrolling="yes" src="" width="100%"></iframe>
+    		            </div>
+    		        </div>
+    		        <!-- END: content_quick_viewpdf -->
+    		        <!-- BEGIN: content_quick_viewdoc -->
+    		        <div class="clearfix"></div>
+    		        <div class="collapse" id="pdf{FILE.key}" data-src="{FILE.urldoc}" data-toggle="collapsepdf">
+    		            <div class="well margin-top">
+    		                <iframe frameborder="0" height="600" scrolling="yes" src="" width="100%"></iframe>
+    		            </div>
+    		        </div>
+    		        <!-- END: content_quick_viewdoc -->
+    		    </div>
+    		    <!-- END: loop -->
+    		</div>
+        </div>
+		<!-- END: files -->
+```
+
+# Cập nhật giao diện module page
+
+Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/page/` thì thực hiện các công việc dưới đây:
+
+## Cập nhật main.tpl
+
+Mở file `themes/ten-theme/modules/page/main.tpl` chỉnh sửa như sau:
+
+Tìm:
+
+```html
+<!-- BEGIN: main -->
+```
+
+Thêm xuống dưới:
+
+```html
+
+<!-- BEGIN: warning -->
+<div class="alert alert-danger">{LANG.warning}</div>
+<!-- END: warning -->
+
+```
+
