@@ -54,6 +54,24 @@ Cần sửa lại thành:
 ...
 ```
 
+# Cập nhật các block giao diện lấy dữ liệu từ module news
+
+Nếu giao diện của bạn có các block lấy dữ liệu từ module news cần tìm kiếm những đoạn truy vấn vào bảng chuyên mục (_cat) ví dụ:
+
+```php
+$sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, inhome, keywords, groups_view FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
+``` 
+
+Thay lại thành:
+
+```php
+$sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, keywords, groups_view, status FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
+```
+
+Tức thay trường `inhome` thành `status`. Nếu sử dụng trường `inhome` ở bảng cat cần chú ý đổi thành `status` với:
+- inhome = 1 => status = 1; 
+- inhome = 0 => status = 2;
+
 # Cập nhật giao diện module users
 
 Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/users/` thì thực hiện các công việc dưới đây:
