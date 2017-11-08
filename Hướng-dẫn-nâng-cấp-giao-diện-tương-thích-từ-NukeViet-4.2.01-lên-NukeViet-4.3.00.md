@@ -96,6 +96,29 @@ Nếu giao diện của bạn tồn tại file `themes/ten-theme/css/users.css` 
 
 ```css
 
+.openid-btns {
+    border-top: 1px #fff solid;
+    padding-top: 15px;
+}
+
+.openid-btns .btn-group {
+    display: flex;
+    width: 100%;
+}
+
+.openid-btns .btn-group button.btn {
+    width: 40px;
+    text-align: center;
+}
+
+.openid-btns .btn-group a.btn {
+    flex-grow: 1;
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
 .openid-google {
     color: #ffffff !important;
     background-color: #d9534f;
@@ -120,7 +143,8 @@ Nếu giao diện của bạn tồn tại file `themes/ten-theme/css/users.css` 
     border-color: #ac2925;
 }
 
-.openid-google:active:hover, .openid-google:active:focus {
+.openid-google:active:hover,
+.openid-google:active:focus {
     color: #ffffff;
     background-color: #ac2925;
     border-color: #761c19;
@@ -130,9 +154,15 @@ Nếu giao diện của bạn tồn tại file `themes/ten-theme/css/users.css` 
     background-image: none;
 }
 
-.openid-google.disabled:hover, .openid-google[disabled]:hover, fieldset[disabled] .openid-google:hover, .openid-google.disabled:focus, .openid-google[disabled]:focus, fieldset[disabled] .openid-google:focus {
+.openid-google.disabled:hover,
+.openid-google[disabled]:hover,
+fieldset[disabled] .openid-google:hover,
+.openid-google.disabled:focus,
+.openid-google[disabled]:focus,
+fieldset[disabled] .openid-google:focus {
     background-color: #d9534f;
     border-color: #d43f3a;
+    cursor: inherit;
 }
 
 .openid-facebook {
@@ -159,7 +189,8 @@ Nếu giao diện của bạn tồn tại file `themes/ten-theme/css/users.css` 
     border-color: #285e8e;
 }
 
-.openid-facebook:active:hover, .openid-facebook:active:focus {
+.openid-facebook:active:hover,
+.openid-facebook:active:focus {
     color: #ffffff;
     background-color: #285e8e;
     border-color: #193c5a;
@@ -169,10 +200,61 @@ Nếu giao diện của bạn tồn tại file `themes/ten-theme/css/users.css` 
     background-image: none;
 }
 
-.openid-facebook.disabled:hover, .openid-facebook[disabled]:hover, .openid-facebook.disabled:focus, .openid-facebook[disabled]:focus, fieldset[disabled] .openid-facebook:focus {
+.openid-facebook.disabled:hover,
+.openid-facebook[disabled]:hover,
+.openid-facebook.disabled:focus,
+.openid-facebook[disabled]:focus,
+fieldset[disabled] .openid-facebook:focus {
     background-color: #428bca;
     border-color: #357ebd;
+    cursor: inherit;
 }
+
+.openid-single-sign-on {
+    color: #ffffff !important;
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+}
+
+.openid-single-sign-on:focus {
+    color: #ffffff;
+    background-color: #449d44;
+    border-color: #255625;
+}
+
+.openid-single-sign-on:hover {
+    color: #ffffff;
+    background-color: #449d44;
+    border-color: #398439;
+}
+
+.openid-single-sign-on:active {
+    color: #ffffff;
+    background-color: #449d44;
+    border-color: #398439;
+}
+
+.openid-single-sign-on:active:hover,
+.openid-single-sign-on:active:focus {
+    color: #ffffff;
+    background-color: #398439;
+    border-color: #255625;
+}
+
+.openid-single-sign-on:active {
+    background-image: none;
+}
+
+.openid-single-sign-on.disabled:hover,
+.openid-single-sign-on[disabled]:hover,
+.openid-single-sign-on.disabled:focus,
+.openid-single-sign-on[disabled]:focus,
+fieldset[disabled] .openid-single-sign-on:focus {
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+    cursor: inherit;
+}
+
 ```
 
 ## Cập nhật theme.php
@@ -219,6 +301,7 @@ Thêm xuống dưới:
 
 ```php
         $icons = array(
+            'single-sign-on' => 'lock',
             'google' => 'google-plus',
             'facebook' => 'facebook'
         );
@@ -227,7 +310,18 @@ Thêm xuống dưới:
 Tìm:
 
 ```php
+            $assigns['server'] = $server;
+            $assigns['title'] = ucfirst($server);
+            $assigns['img_src'] = NV_BASE_SITEURL . 'themes/' . $module_info['template'] . '/images/' . $module_info['module_theme'] . '/' . $server . '.png';
+            $assigns['img_width'] = $assigns['img_height'] = 24;
+```
 
+Thay lại thành:
+
+```php
+            $assigns['server'] = $server;
+            $assigns['title'] = ucfirst($server);
+            $assigns['icon'] = $icons[$server];
 ```
 
 ## Cập nhật ajax_login.tpl
@@ -311,6 +405,9 @@ Thay lại thành:
 Tìm: 
 
 ```html
+       	<hr />
+       	<div class="text-center">
+      		<!-- BEGIN: server -->
       		<a title="{LANG.login_with} {OPENID.title}" href="{OPENID.href}" class="openid margin-right" onclick="return openID_load(this);"><img alt="{OPENID.title}" title="{OPENID.title}" src="{OPENID.img_src}" width="{OPENID.img_width}" height="{OPENID.img_height}" /></a>
       		<!-- END: server -->
 ```
@@ -318,8 +415,11 @@ Tìm:
 Thay lại thành
 
 ```html
-            <div class="btn-group m-bottom">
-                <button class="btn openid-{OPENID.server} disabled"><i class="fa fa-{OPENID.icon}" style="width: 15px">&nbsp;</i></button> <a class="btn openid-{OPENID.server}" href="{OPENID.href}" onclick="return openID_load(this);" style="width: 175px">{LANG.login_with} {OPENID.title}</a>
+       	<div class="text-center openid-btns">
+      		<!-- BEGIN: server -->
+            <div class="btn-group m-bottom btn-group-justified">
+                <button class="btn openid-{OPENID.server} disabled" type="button" tabindex="-1"><i class="fa fa-fw fa-{OPENID.icon}"></i></button>
+                <a class="btn openid-{OPENID.server}" href="{OPENID.href}" onclick="return openID_load(this);">{LANG.login_with} {OPENID.title}</a>
             </div>
             <!-- END: server -->
 ```
