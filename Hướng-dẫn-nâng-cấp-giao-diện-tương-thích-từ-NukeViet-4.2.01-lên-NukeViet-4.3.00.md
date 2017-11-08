@@ -182,6 +182,8 @@ Nếu giao diện của bạn tồn tại file `themes/ten-theme/modules/users/t
 Tìm:
 
 ```php
+            // Các trường hệ thống xuất độc lập
+            if (!empty($row['system'])) {
                 if ($row['field'] == 'birthday') {
                     $row['value'] = (empty($row['value'])) ? '' : date('d/m/Y', $row['value']);
 ```
@@ -195,7 +197,6 @@ Thêm xuống dưới:
 Tìm:
 
 ```php
-    $xtpl->assign('USER_LOGIN', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=login');
     $xtpl->assign('USER_LOSTPASS', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=lostpass');
     $xtpl->assign('LANG', $lang_module);
     $xtpl->assign('GLANG', $lang_global);
