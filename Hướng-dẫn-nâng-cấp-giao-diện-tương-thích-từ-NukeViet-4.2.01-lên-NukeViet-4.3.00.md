@@ -32,7 +32,7 @@ Thêm lên trên:
 
 ```
 
-# Cập nhật các block giao diện có cấu hình block
+### Cập nhật các block giao diện có cấu hình block
 
 Lúc trước khi xuất ra HTML, phần cấu hình block thường viết dạng
 
