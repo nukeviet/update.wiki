@@ -1,4 +1,4 @@
-# Cập nhật theme.php
+# 1. Cập nhật theme.php
 
 Mở `themes/ten-theme/theme.php` lên chỉnh sửa như sau:
 
@@ -54,7 +54,7 @@ Cần sửa lại thành:
 ...
 ```
 
-# Cập nhật các block giao diện lấy dữ liệu từ module news
+# 2. Cập nhật các block giao diện lấy dữ liệu từ module news
 
 Nếu giao diện của bạn có các block lấy dữ liệu từ module news cần tìm kiếm những đoạn truy vấn vào bảng chuyên mục (_cat) ví dụ:
 
@@ -72,7 +72,7 @@ Tức thay trường `inhome` thành `status`. Nếu sử dụng trường `inho
 - inhome = 1 => status = 1; 
 - inhome = 0 => status = 2;
 
-# Cập nhật giao diện module users
+# 3. Cập nhật giao diện module users
 
 Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/users/` thì thực hiện các công việc dưới đây:
 
@@ -424,7 +424,7 @@ Thay lại thành
             <!-- END: server -->
 ```
 
-# Cập nhật giao diện module news
+# 4. Cập nhật giao diện module news
 
 Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/news/` thì thực hiện các công việc dưới đây:
 
@@ -715,7 +715,7 @@ Thêm xuống dưới:
 		<!-- END: files -->
 ```
 
-# Cập nhật giao diện module page
+# 5. Cập nhật giao diện module page
 
 Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/page/` thì thực hiện các công việc dưới đây:
 
@@ -781,7 +781,7 @@ Thêm xuống dưới:
 
 ```
 
-# Cập nhật giao diện module comment
+# 6. Cập nhật giao diện module comment
 
 Module này hiện chúng tôi ghi nhận hầu như chưa có trường hợp chỉnh sửa giao diện, nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/comment/` thì:
 
@@ -803,6 +803,6 @@ Thư mục:
 - themes/ten-theme/modules/comment/
 ```
 
-# Cập nhật giao diện module statistics
+# 7. Cập nhật giao diện module statistics
 
 Module này hiện chúng tôi ghi nhận hầu như chưa có trường hợp chỉnh sửa giao diện, nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/statistics/` hãy đối chiếu với giao diện mặc định để sửa.
