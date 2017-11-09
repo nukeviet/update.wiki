@@ -802,3 +802,7 @@ File:
 Thư mục:
 - themes/ten-theme/modules/comment/
 ```
+
+# Cập nhật giao diện module statistics
+
+Module này hiện chúng tôi ghi nhận hầu như chưa có trường hợp chỉnh sửa giao diện, nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/statistics/` hãy đối chiếu với giao diện mặc định để sửa.
