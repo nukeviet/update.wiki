@@ -1,4 +1,6 @@
-# 1. Cập nhật theme.php
+# 1. Cập nhật giao diện
+
+**Sửa file theme.php**
 
 Mở `themes/ten-theme/theme.php` lên chỉnh sửa như sau:
 
@@ -32,8 +34,7 @@ Thêm lên trên:
 
 ```
 
-### Cập nhật các block giao diện có cấu hình block
-
+**Cập nhật các block giao diện có cấu hình block**
 Lúc trước khi xuất ra HTML, phần cấu hình block thường viết dạng
 
 ```html
@@ -54,25 +55,7 @@ Cần sửa lại thành:
 ...
 ```
 
-# 2. Cập nhật các block giao diện lấy dữ liệu từ module news
-
-Nếu giao diện của bạn có các block lấy dữ liệu từ module news cần tìm kiếm những đoạn truy vấn vào bảng chuyên mục (_cat) ví dụ:
-
-```php
-$sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, inhome, keywords, groups_view FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
-``` 
-
-Thay lại thành:
-
-```php
-$sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, keywords, groups_view, status FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
-```
-
-Tức thay trường `inhome` thành `status`. Nếu sử dụng trường `inhome` ở bảng cat cần chú ý đổi thành `status` với:
-- inhome = 1 => status = 1; 
-- inhome = 0 => status = 2;
-
-# 3. Cập nhật giao diện module users
+# 2. Cập nhật giao diện module users
 
 Nếu giao diện của bạn tồn tại thư mục `themes/ten-theme/modules/users/` thì thực hiện các công việc dưới đây:
 
@@ -257,7 +240,7 @@ fieldset[disabled] .openid-single-sign-on:focus {
 
 ```
 
-## Cập nhật theme.php
+### Cập nhật theme.php
 
 Nếu giao diện của bạn tồn tại file `themes/ten-theme/modules/users/theme.php` thì mở nó ra chỉnh sửa như sau:
 
@@ -324,7 +307,7 @@ Thay lại thành:
             $assigns['icon'] = $icons[$server];
 ```
 
-## Cập nhật ajax_login.tpl
+### Cập nhật ajax_login.tpl
 
 Mở file `themes/ten-theme/modules/users/ajax_login.tpl` chỉnh sửa như sau:
 
@@ -370,7 +353,7 @@ Thay lại thành:
 <script src="{NV_BASE_SITEURL}themes/{BLOCK_THEME}/js/users.js"></script>
 ```
 
-## Cập nhật block.user_button.tpl
+### Cập nhật block.user_button.tpl
 
 Mở file `themes/ten-theme/modules/users/block.user_button.tpl` chỉnh sửa như sau:
 
@@ -386,7 +369,7 @@ Thay lại thành:
 <script src="{NV_BASE_SITEURL}themes/{BLOCK_THEME}/js/users.js"></script>
 ```
 
-## Cập nhật login_form.tpl
+### Cập nhật login_form.tpl
 
 Mở file `themes/ten-theme/modules/users/login_form.tpl` chỉnh sửa như sau:
 
@@ -423,6 +406,24 @@ Thay lại thành
             </div>
             <!-- END: server -->
 ```
+
+# 3. Cập nhật các block module news
+
+Nếu giao diện của bạn có các block lấy dữ liệu từ module news cần tìm kiếm những đoạn truy vấn vào bảng chuyên mục (_cat) ví dụ:
+
+```php
+$sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, inhome, keywords, groups_view FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
+``` 
+
+Thay lại thành:
+
+```php
+$sql = 'SELECT catid, parentid, title, alias, viewcat, subcatid, numlinks, description, keywords, groups_view, status FROM ' . NV_PREFIXLANG . '_' . $mod_data . '_cat ORDER BY sort ASC';
+```
+
+Tức thay trường `inhome` thành `status`. Nếu sử dụng trường `inhome` ở bảng cat cần chú ý đổi thành `status` với:
+- inhome = 1 => status = 1; 
+- inhome = 0 => status = 2;
 
 # 4. Cập nhật giao diện module news
 
