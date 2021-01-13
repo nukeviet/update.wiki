@@ -2,8 +2,6 @@
 
 > Ghi chú: Hướng dẫn này dành cho các nhà phát triển thành thạo về hệ thống thực hiện
 
-# Ghi chú cập nhật phiên bản
-
 1. Đổi tên thư mục files thành assets
 2. Trong thư mục data, tạo thư mục config và di chuyển các file vào trừ .htaccess và index.html
 3. Di chuyển thư mục cache, tmp, logs vào thư mục data
