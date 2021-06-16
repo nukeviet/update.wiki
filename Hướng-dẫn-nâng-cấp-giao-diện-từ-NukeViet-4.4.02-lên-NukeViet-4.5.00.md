@@ -269,9 +269,157 @@ Thêm lên trên:
         <script>jQuery.event.special.touchstart={setup:function(c,a,b){this.addEventListener("touchstart",b,{passive:!a.includes("noPreventDefault")})}};jQuery.event.special.touchmove={setup:function(c,a,b){this.addEventListener("touchmove",b,{passive:!a.includes("noPreventDefault")})}};</script>
 ```
 
-# 7. rel="noopener noreferrer nofollow"
+# 7. Tích hợp reCaptcha v3
+Việc quản lý captcha di chuyển từ cấu hình chung toàn site đến cấu hình từng module.
+Do đó sẽ không còn 2 biến toàn cục $global_config['captcha_type'] và $global_config['gfx_chk'].
+Thêm biến toàn cục mới $global_config['recaptcha_ver'] có giá trị là phiên bản recaptcha được áp dụng (2 hay 3).
+Nếu module có sử dụng captcha, cần sửa lại như hướng dẫn sau:
+
+- Thêm cấu hình sử dụng captcha vào khu vực cấu hình từng module để có được biến $module_config[$module_name]['captcha_type'] với giá trị là captcha/recaptcha/rỗng.
+Cần thêm vào CSDL cấu hình này. Ví dụ:
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'ten-module', 'captcha_type', 'captcha');
+```
+Sau đó chỉnh sửa files, tương tự như ở đây:
+1. https://github.com/nukeviet/nukeviet/commit/efcfdc0324e583ad0c5cef49bc1d46b3a1d7d40f#diff-7499cf11347b213d03431440d71849c245e72c7abd1edc244299fddab8e3051a
+2. https://github.com/nukeviet/nukeviet/commit/efcfdc0324e583ad0c5cef49bc1d46b3a1d7d40f#diff-179c8cb54b1c3019416f50f1027fc58e431ef4c40ff888c1024d6e3347fb696c
+3. https://github.com/nukeviet/nukeviet/commit/efcfdc0324e583ad0c5cef49bc1d46b3a1d7d40f#diff-e541321f578e159ac60c9505ca114ce1ad12e2f40f2d51375c44a7f87529dfe0
+
+- Sửa ở khu vực xác thực captcha, thường ở trong các file kiểu như modules/ten-module/funcs/ten_file.php:
+Thêm lên đầu trang:
+```php
+// Xác định có áp dụng reCaptcha hay không
+$reCaptchaPass = (!empty($global_config['recaptcha_sitekey']) and !empty($global_config['recaptcha_secretkey']) and ($global_config['recaptcha_ver'] == 2 or $global_config['recaptcha_ver'] == 3));
+```
+
+Tìm đến khu vực xác thực captcha, thường là ở quanh khu vực có từ khóa "nv_capcha_txt", sửa thành:
+```php
+    unset($fcaptcha);
+    // Xác định giá trị của captcha nhập vào nếu sử dụng reCaptcha
+    if ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass) {
+        $fcaptcha = $nv_Request->get_title('g-recaptcha-response', 'post', '');
+    }
+    // Xác định giá trị của captcha nhập vào nếu sử dụng captcha hình
+    elseif ($module_config[$module_name]['captcha_type'] == 'captcha') {
+        $fcaptcha = $nv_Request->get_title('fcode', 'post', '');
+    }
+
+    // Kiểm tra tính hợp lệ của captcha nhập vào, nếu không hợp lệ => thông báo lỗi
+    if (isset($fcaptcha) and !nv_capcha_txt($fcaptcha, $module_config[$module_name]['captcha_type'])) {
+        nv_jsonOutput([
+            'status' => 'error',
+            'input' => ($module_config[$module_name]['captcha_type'] == 'recaptcha') ? '' : 'fcode',
+            'mess' => ($module_config[$module_name]['captcha_type'] == 'recaptcha') ? $lang_global['securitycodeincorrect1'] : $lang_global['securitycodeincorrect']
+        ]);
+    }
+```
+
+- Sửa ở khu vực quản lý hiển thị captcha, thường ở trong các file kiểu như modules/ten_module/theme.php
+Chỗ nào có:
+```php
+    if ($global_config['captcha_type'] == 2) {
+        ...
+        $xtpl->parse('main.recaptcha');
+    }
+```
+Thay bằng:
+```php
+    // Thêm vào global 3 biến toàn cục này (nếu chưa có)
+    global $global_config, $module_config, $module_name;
+
+    // Xác định có áp dụng reCaptcha hay không
+    $reCaptchaPass = (!empty($global_config['recaptcha_sitekey']) and !empty($global_config['recaptcha_secretkey']) and ($global_config['recaptcha_ver'] == 2 or $global_config['recaptcha_ver'] == 3));
+
+    // Nếu dùng reCaptcha v3
+    if ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass and $global_config['recaptcha_ver'] == 3) {
+        $xtpl->parse('main.recaptcha3');
+    }
+    // Nếu dùng reCaptcha v2
+    elseif ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass and $global_config['recaptcha_ver'] == 2) {
+        ...
+        $xtpl->parse('main.recaptcha');
+    }
+```
+
+- Sửa ở các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_form.tpl.
+Tìm đến FORM có chứa các mã hiển thị captcha, ví dụ:
+```html
+<form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate>
+```
+Thay bằng:
+```html
+<form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate<!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+```
+Tìm đến đoạn kiểu như:
+```html
+<!-- BEGIN: recaptcha -->
+...
+<div id="{RECAPTCHA_ELEMENT}"></div>
+...
+<!-- END: recaptcha -->
+```
+div có chứa id="{RECAPTCHA_ELEMENT}" thay bằng:
+```html
+<div id="{RECAPTCHA_ELEMENT}" data-toggle="recaptcha" data-pnum="4" data-btnselector="[type=submit]"></div>
+```
+Trong đó giá trị của data-pnum bằng số bước ngược lên kể từ phần tử này đến khi gặp thẻ FORM (chính là pnum của nv_recaptcha_elements.push ngay dưới), data-btnselector là selector nhận diện nút submit của FORM.
+Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>)
+
+# 8. Thay NV_BASE_SITEURL thành NV_STATIC_URL
+(Không bắt buộc làm việc này nếu code của bạn chỉ có 1 hosting duy nhất)
+
+Tìm tất cả:
+```
+NV_BASE_SITEURL . NV_ASSETS_DIR
+```
+Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) thay bằng:
+```
+NV_STATIC_URL . NV_ASSETS_DIR
+```
+Tìm tất cả:
+```
+NV_BASE_SITEURL . 'themes
+```
+Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) thay bằng:
+```
+NV_STATIC_URL . 'themes
+```
+Tìm tất cả:
+```
+NV_BASE_SITEURL . NV_EDITORSDIR
+```
+Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) thay bằng:
+```
+NV_STATIC_URL . NV_EDITORSDIR
+```
+Tìm tất cả:
+```
+{NV_BASE_SITEURL}{NV_ASSETS_DIR}
+```
+Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) thay bằng:
+```
+{NV_STATIC_URL}{NV_ASSETS_DIR}
+```
+Tìm tất cả:
+```
+{NV_BASE_SITEURL}{NV_EDITORSDIR}
+```
+Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) thay bằng:
+```
+{NV_STATIC_URL}{NV_EDITORSDIR}
+```
+Tìm tất cả:
+```
+{NV_BASE_SITEURL}themes
+```
+Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) thay bằng:
+```
+{NV_STATIC_URL}themes
+```
+
+# 9. rel="noopener noreferrer nofollow"
 Vì lý do bảo mật, hệ thống tự động thêm rel="noopener noreferrer nofollow" vào các link chuyển hướng đến một site khác.
 Để tránh việc thêm này bạn cần tự thêm vào link đoạn sau:
-```html
+```
 rel="dofollow"
 ```
