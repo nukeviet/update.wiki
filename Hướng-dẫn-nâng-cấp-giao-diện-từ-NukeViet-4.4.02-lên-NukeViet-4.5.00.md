@@ -252,6 +252,8 @@ Thêm xuống dưới cùng:
     font-size: 24px;
 }
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L2235L2271)
+
 
 # 5. themes/ten-theme/css/style.responsive.css
 Tìm đến khu vực:
@@ -267,8 +269,6 @@ Thêm vào trong:
         width:100%;
     }
 ```
-Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L2235L2271)
-
 
 # 6. themes/mobile_default/layout/header_only.tpl
 Tìm đến:
