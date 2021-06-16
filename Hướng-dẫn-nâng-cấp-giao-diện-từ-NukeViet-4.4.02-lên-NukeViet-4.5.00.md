@@ -1,4 +1,4 @@
-Ghi chú: Hướng dẫn này được viết cho bạn sửa giao diện mặc định của NukeViet. Các giao diện các bạn tự xây dựng cần dựa vào đây để chỉnh sửa cho phù hợp.
+Ghi chú: Hướng dẫn này được viết cho các bạn sửa giao diện mặc định của NukeViet. Với các giao diện tự xây dựng, các bạn cần dựa vào đây để chỉnh sửa cho phù hợp.
 
 # 1. themes/ten-theme/js/main.js
 Thêm lên trên cùng:
@@ -12,7 +12,7 @@ var gEInterval,
 - Thay đổi nội dung $(document).ready(function() {...})
 - Thay đổi nội dung $(window).on('load', function() {...})
 
-Xem tại đây:
+Xem các nội dung nêu trên tại đây:
 https://github.com/nukeviet/nukeviet/blob/nukeviet4.5/themes/default/js/main.js
 
 # 2. themes/ten-theme/theme.php
@@ -112,7 +112,7 @@ Thêm lên trên:
 ```
 
 # 4. themes/ten-theme/css/style.css
-TÌm đến:
+Tìm đến:
 ```css
 @font-face {
     font-family:'NukeVietIcons';
@@ -292,7 +292,8 @@ div có chứa id="{RECAPTCHA_ELEMENT}" thay bằng:
 <div id="{RECAPTCHA_ELEMENT}" data-toggle="recaptcha" data-pnum="4" data-btnselector="[type=submit]"></div>
 ```
 Trong đó giá trị của data-pnum bằng số bước ngược lên kể từ phần tử này đến khi gặp thẻ FORM (chính là pnum của nv_recaptcha_elements.push ngay dưới), data-btnselector là selector nhận diện nút submit của FORM.
-Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>)
+
+Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>).
 
 Ngoài ra cần tham khảo cách chỉnh sửa các files php khác [tại đây](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%E1%BB%AB-NukeViet-4.4.02-l%C3%AAn-NukeViet-4.5.00#4-t%C3%ADch-h%E1%BB%A3p-recaptcha-v3)
 
