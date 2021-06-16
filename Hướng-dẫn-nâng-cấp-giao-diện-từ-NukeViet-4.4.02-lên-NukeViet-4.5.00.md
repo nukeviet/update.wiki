@@ -88,6 +88,7 @@ Thêm xuống dưới:
 ```html
 <!-- BEGIN: cookie_notice --><div class="cookie-notice"><div><button onclick="cookie_notice_hide();">&times;</button>{COOKIE_NOTICE}</div></div><!-- END: cookie_notice -->
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/layout/footer_only.tpl#L2)
 
 Tìm đến:
 ```html
@@ -116,6 +117,7 @@ Thêm lên trên:
         </script>
         <!-- END: crossdomain_listener -->
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/layout/footer_only.tpl#L8L27)
 
 # 4. themes/ten-theme/css/style.css
 Tìm đến:
@@ -142,6 +144,7 @@ Thay bằng:
   font-display: swap;
 }
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L11L17)
 
 Tìm đến:
 ```css
@@ -164,6 +167,7 @@ Thay bằng:
    justify-content: center;
 }
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L288L291)
 
 Xóa toàn bộ:
 ```
@@ -207,6 +211,8 @@ Thêm xuống dưới:
     visibility: hidden;
 }
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L1689L1691)
+
 Thêm xuống dưới cùng:
 ```
 /*cookie-notice popup*/
@@ -261,6 +267,7 @@ Thêm vào trong:
         width:100%;
     }
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L2235L2271)
 
 # 6. themes/mobile_default/layout/header_only.tpl
 Tìm đến:
