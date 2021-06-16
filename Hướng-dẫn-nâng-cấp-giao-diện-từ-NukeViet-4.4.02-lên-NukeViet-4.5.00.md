@@ -269,6 +269,7 @@ Thêm vào trong:
         width:100%;
     }
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.responsive.css#L226L229)
 
 # 6. themes/mobile_default/layout/header_only.tpl
 Tìm đến:
@@ -282,6 +283,7 @@ Thêm lên trên:
         <!-- Use passive listeners to improve scrolling performance, https://web.dev/uses-passive-event-listeners/?utm_source=lighthouse&utm_medium=unknown -->
         <script>jQuery.event.special.touchstart={setup:function(c,a,b){this.addEventListener("touchstart",b,{passive:!a.includes("noPreventDefault")})}};jQuery.event.special.touchmove={setup:function(c,a,b){this.addEventListener("touchmove",b,{passive:!a.includes("noPreventDefault")})}};</script>
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/mobile_default/layout/header_only.tpl#L16)
 
 # 7. Tích hợp reCaptcha v3
 - Sửa ở các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_form.tpl.
@@ -293,6 +295,8 @@ Thay bằng:
 ```html
 <form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate<!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/modules/users/login_form.tpl#L1)
+
 Tìm đến đoạn kiểu như:
 ```html
 <!-- BEGIN: recaptcha -->
@@ -308,6 +312,8 @@ div có chứa id="{RECAPTCHA_ELEMENT}" thay bằng:
 Trong đó giá trị của data-pnum bằng số bước ngược lên kể từ phần tử này đến khi gặp thẻ FORM (chính là pnum của nv_recaptcha_elements.push ngay dưới), data-btnselector là selector nhận diện nút submit của FORM.
 
 Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>).
+
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/modules/users/login_form.tpl#L51)
 
 Ngoài ra cần tham khảo cách chỉnh sửa các files php khác [tại đây](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%E1%BB%AB-NukeViet-4.4.02-l%C3%AAn-NukeViet-4.5.00#4-t%C3%ADch-h%E1%BB%A3p-recaptcha-v3)
 
