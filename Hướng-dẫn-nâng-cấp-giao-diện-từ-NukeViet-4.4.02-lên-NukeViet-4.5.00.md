@@ -1,1 +1,277 @@
-(Đang cập nhật, vui lòng chưa thử nghiệm)
+Ghi chú: Hướng dẫn này được viết cho bạn sửa giao diện mặc định của NukeViet. Các giao diện các bạn tự xây dựng cần dựa vào đây để chỉnh sửa cho phù hợp.
+
+# 1. themes/ten-theme/js/main.js
+Thêm lên trên cùng:
+```js
+var gEInterval,
+    siteMenu = $("#menu-site-default");
+```
+- Sửa lại function checkAll, checkWidthMenu, openID_load, openID_result, tipShow, ftipShow, change_captcha, modalShow, loginForm
+- Thêm functions: cookie_notice_hide, isRecaptchaCheck, reCaptcha2Recreate, reCaptcha2OnLoad, reCaptcha2Callback, reCaptcha2ApiLoad, reCaptcha3OnLoad, reCaptcha3ApiLoad
+- Xóa functions: reCaptchaLoadCallback, reCaptchaResCallback, add_hint
+- Thay đổi nội dung $(document).ready(function() {...})
+- Thay đổi nội dung $(window).on('load', function() {...})
+
+Xem tại đây:
+https://github.com/nukeviet/nukeviet/blob/nukeviet4.5/themes/default/js/main.js
+
+# 2. themes/ten-theme/theme.php
+Thêm ngay trên cùng:
+```php
+$theme_config = [
+    'pagination' => [
+        // Nếu dùng bootstrap 3: 'pagination'
+        // Nếu dùng bootstrap 4/5: 'pagination justify-content-center'
+        'ul_class' => 'pagination',
+        // Nếu dùng bootstrap 3: '',
+        // Nếu dùng bootstrap 4/5: 'page-item'
+        'li_class' => '',
+        // Nếu dùng bootstrap 3: '',
+        // Nếu dùng bootstrap 4/5: 'page-link'
+        'a_class' => ''
+    ]
+];
+
+```
+tìm đến function nv_mailHTML, tìm đến:
+```php
+global $global_config, $lang_global;
+```
+Thêm xuống dưới:
+```php
+$title = nv_autoLinkDisable($title);
+```
+
+tìm đến function nv_mailHTML, tìm đến:
+```php
+    $xtpl->parse('main');
+    return $xtpl->text('main');
+}
+```
+Thêm lên trên:
+```php
+    if (!empty($global_config['phonenumber'])) {
+        $xtpl->parse('main.phonenumber');
+    }
+```
+
+Tìm đến:
+```php
+    $xtpl->parse('main');
+    $sitecontent = $xtpl->text('main');
+```
+Thêm lên trên:
+```php
+    if (defined('SSO_REGISTER_DOMAIN')) {
+        $xtpl->assign('SSO_REGISTER_ORIGIN', SSO_REGISTER_DOMAIN);
+        $xtpl->parse('main.crossdomain_listener');
+    }
+
+    if ($global_config['cookie_notice_popup'] and !isset($_COOKIE[$global_config['cookie_prefix'] . '_cn'])) {
+        $xtpl->assign('COOKIE_NOTICE', sprintf($lang_global['cookie_notice'], NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=siteterms&amp;' . NV_OP_VARIABLE . '=privacy' . $global_config['rewrite_exturl']));
+        $xtpl->parse('main.cookie_notice');
+    }
+```
+
+# 3. themes/ten-theme/layout/footer_only.tpl
+Tìm đến:
+```html
+<!-- BEGIN: lt_ie9 --><p class="chromeframe">{LANG.chromeframe}</p><!-- END: lt_ie9 -->
+```
+Thêm xuống dưới:
+```html
+<!-- BEGIN: cookie_notice --><div class="cookie-notice"><div><button onclick="cookie_notice_hide();">&times;</button>{COOKIE_NOTICE}</div></div><!-- END: cookie_notice -->
+```
+
+Tìm đến:
+```html
+<script src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/bootstrap.min.js"></script>
+```
+Thêm lên trên:
+```html
+        <!-- BEGIN: crossdomain_listener -->
+        <script type="text/javascript">
+        function nvgSSOReciver(event) {
+            if (event.origin !== '{SSO_REGISTER_ORIGIN}') {
+                return false;
+            }
+            if (
+                event.data !== null && typeof event.data == 'object' && event.data.code == 'oauthback' &&
+                typeof event.data.redirect != 'undefined' && typeof event.data.status != 'undefined' && typeof event.data.mess != 'undefined'
+            ) {
+                $('#openidResult').data('redirect', event.data.redirect);
+                $('#openidResult').data('result', event.data.status);
+                $('#openidResult').html(event.data.mess + (event.data.status == 'success' ? ' <span class="load-bar"></span>' : ''));
+                $('#openidResult').addClass('nv-info ' + event.data.status);
+                $('#openidBt').trigger('click');
+            }
+        }
+        window.addEventListener('message', nvgSSOReciver, false);
+        </script>
+        <!-- END: crossdomain_listener -->
+```
+
+# 4. themes/ten-theme/css/style.css
+TÌm đến:
+```css
+@font-face {
+    font-family:'NukeVietIcons';
+    src:url('../../default/fonts/NukeVietIcons.eot?avyewf');
+    src:url('../../default/fonts/NukeVietIcons.eot?#iefixavyewf') format('embedded-opentype'),url('../../default/fonts/NukeVietIcons.ttf?avyewf') format('truetype'),url('../../default/fonts/NukeVietIcons.woff?avyewf') format('woff'),url('../../default/fonts/NukeVietIcons.svg?avyewf#NukeVietIcons') format('svg');
+    font-weight:normal;
+    font-style:normal;
+}
+```
+Thay bằng:
+```css
+@font-face {
+  font-family: 'NukeVietIcons';
+  src:
+    url('../fonts/NukeVietIcons.woff2') format('woff2'),
+    url('../fonts/NukeVietIcons.woff') format('woff'),
+    url('../fonts/NukeVietIcons.ttf') format('truetype'),
+    url('../fonts/NukeVietIcons.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+```
+
+Tìm đến:
+```css
+.centered {
+   text-align: center;
+   font-size: 0
+}
+.centered > div {
+   float: none;
+   display: inline-block;
+   text-align: left;
+   font-size: 14px;
+}
+```
+
+Thay bằng:
+```
+.centered {
+   display: flex;
+   justify-content: center;
+}
+```
+
+Xóa toàn bộ:
+```
+/* guestBlock */
+
+.guestBlock {
+    width:350px;
+}
+
+.guestBlock > h3 {
+    border-bottom-width :1px;
+    border-bottom-style: solid;
+    border-bottom-color: #cccccc;
+}
+
+.guestBlock > h3 > a {
+    display:inline-block;
+    line-height:34px;
+    padding:0 17px;
+    background-color:#e5e5e5;
+    border-top-right-radius:5px;
+    border-top-left-radius:5px;
+}
+
+.guestBlock > h3 > a:hover,
+.guestBlock > h3 > a.current {
+    background-color:#cccccc;
+}
+```
+Tìm đến:
+```css
+.nv-recaptcha-compact {
+    margin: 0 auto;
+    width: 164px;
+    height: 144px;
+}
+```
+Thêm xuống dưới:
+```css
+.grecaptcha-badge {
+    visibility: hidden;
+}
+```
+Thêm xuống dưới cùng:
+```
+/*cookie-notice popup*/
+.cookie-notice {
+    position:fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 350px;
+    z-index:99999999999999;
+    background-color: #eee;
+    border: solid 1px #dedede;
+    border-radius: 4px;
+    box-shadow:0 0 4px rgba(0,0,0,0.15);
+}
+
+.cookie-notice a {
+    color: #1a3f5e;
+    text-decoration: underline;
+}
+
+.cookie-notice div {
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    color: #333;
+}
+
+.cookie-notice button {
+    float: right;
+    margin-top: -20px;
+    margin-right: -20px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    font-size: 24px;
+}
+```
+
+# 5. themes/ten-theme/css/style.responsive.css
+Tìm đến khu vực:
+```css
+@media (max-width: 499.98px) {
+    ...
+}
+```
+Thêm vào trong:
+```css
+    .cookie-notice {
+        left: 0;
+        width:100%;
+    }
+```
+
+# 6. themes/mobile_default/layout/header_only.tpl
+Tìm đến:
+```html
+<script type="application/ld+json">
+...
+</script>
+```
+Thêm lên trên:
+```html
+        <!-- Use passive listeners to improve scrolling performance, https://web.dev/uses-passive-event-listeners/?utm_source=lighthouse&utm_medium=unknown -->
+        <script>jQuery.event.special.touchstart={setup:function(c,a,b){this.addEventListener("touchstart",b,{passive:!a.includes("noPreventDefault")})}};jQuery.event.special.touchmove={setup:function(c,a,b){this.addEventListener("touchmove",b,{passive:!a.includes("noPreventDefault")})}};</script>
+```
+
+# 7. rel="noopener noreferrer nofollow"
+Vì lý do bảo mật, hệ thống tự động thêm rel="noopener noreferrer nofollow" vào các link chuyển hướng đến một site khác.
+Để tránh việc thêm này bạn cần tự thêm vào link đoạn sau:
+```html
+rel="dofollow"
+```
