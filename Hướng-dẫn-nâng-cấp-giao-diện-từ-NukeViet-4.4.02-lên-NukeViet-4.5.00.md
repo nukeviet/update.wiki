@@ -44,6 +44,7 @@ Thêm xuống dưới:
 ```php
 $title = nv_autoLinkDisable($title);
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/theme.php#L39)
 
 tìm đến function nv_mailHTML, tìm đến:
 ```php
