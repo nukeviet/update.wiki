@@ -294,6 +294,8 @@ div có chứa id="{RECAPTCHA_ELEMENT}" thay bằng:
 Trong đó giá trị của data-pnum bằng số bước ngược lên kể từ phần tử này đến khi gặp thẻ FORM (chính là pnum của nv_recaptcha_elements.push ngay dưới), data-btnselector là selector nhận diện nút submit của FORM.
 Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>)
 
+Ngoài ra cần tham khảo cách chỉnh sửa các files php khác [tại đây](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%E1%BB%AB-NukeViet-4.4.02-l%C3%AAn-NukeViet-4.5.00#4-t%C3%ADch-h%E1%BB%A3p-recaptcha-v3)
+
 # 8. Thay NV_BASE_SITEURL thành NV_STATIC_URL
 (Không bắt buộc làm việc này nếu code của bạn chỉ có 1 hosting duy nhất)
 
