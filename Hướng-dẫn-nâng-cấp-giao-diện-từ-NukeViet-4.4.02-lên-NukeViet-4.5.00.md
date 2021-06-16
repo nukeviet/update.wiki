@@ -33,7 +33,7 @@ $theme_config = [
 ];
 
 ```
-Xem mẫu ở đây: https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/theme.php#L15L27
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/theme.php#L15L27)
 
 
 tìm đến function nv_mailHTML, tìm đến:
@@ -57,6 +57,7 @@ Thêm lên trên:
         $xtpl->parse('main.phonenumber');
     }
 ```
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/theme.php#L49L51)
 
 Tìm đến:
 ```php
@@ -75,8 +76,7 @@ Thêm lên trên:
         $xtpl->parse('main.cookie_notice');
     }
 ```
-Xem mẫu ở đây:
-https://github.com/nukeviet/nukeviet/blob/nukeviet4.5/themes/default/theme.php
+Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/theme.php#L357L365)
 
 # 3. themes/ten-theme/layout/footer_only.tpl
 Tìm đến:
