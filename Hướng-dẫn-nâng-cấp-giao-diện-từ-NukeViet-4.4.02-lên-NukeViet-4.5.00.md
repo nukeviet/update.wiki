@@ -297,7 +297,6 @@ Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascrip
 # 8. Thay NV_BASE_SITEURL thành NV_STATIC_URL
 (Không bắt buộc làm việc này nếu code của bạn chỉ có 1 hosting duy nhất)
 
-```
 Tìm tất cả:
 ```
 {NV_BASE_SITEURL}{NV_ASSETS_DIR}
@@ -305,8 +304,8 @@ Tìm tất cả:
 Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) thay bằng:
 ```
 {NV_STATIC_URL}{NV_ASSETS_DIR}
-
 ```
+
 Tìm tất cả:
 ```
 {NV_BASE_SITEURL}{NV_EDITORSDIR}
