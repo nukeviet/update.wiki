@@ -72,6 +72,8 @@ Thêm lên trên:
         $xtpl->parse('main.cookie_notice');
     }
 ```
+Xem mẫu ở đây:
+https://github.com/nukeviet/nukeviet/blob/nukeviet4.5/themes/default/theme.php
 
 # 3. themes/ten-theme/layout/footer_only.tpl
 Tìm đến:
