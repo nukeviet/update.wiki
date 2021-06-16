@@ -269,6 +269,7 @@ Thêm vào trong:
 ```
 Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L2235L2271)
 
+
 # 6. themes/mobile_default/layout/header_only.tpl
 Tìm đến:
 ```html
