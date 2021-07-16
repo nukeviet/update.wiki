@@ -18,7 +18,7 @@ if (isset($array_op[0]) and substr($array_op[0], 0, 5) == 'page-') {
 if ($page > 1) {
     $page_url .= '&amp;' . NV_OP_VARIABLE . '=page-' . $page;
 }
-$canonicalUrl = getCanonicalUrl($page_url, true, true);
+$canonicalUrl = getCanonicalUrl($page_url);
 ```
 
 # 2.Đánh số trang
