@@ -202,3 +202,20 @@ Vì lý do bảo mật, hệ thống tự động thêm rel="noopener noreferrer
 ```
 rel="dofollow"
 ```
+
+# 7. Thêm cấu hình bình luận
+
+Nếu module của bạn có chức năng bình luận, tức trong file action_mysql.php có dòng này
+
+```php
+$sql_create_module[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'auto_postcomm', '1')";
+```
+
+Bổ sung vào file action_mysql.php
+
+```php
+$sql_create_module[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'captcha_area_comm', '1')";
+$sql_create_module[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'captcha_type_comm', 'captcha')";
+```
+
+
