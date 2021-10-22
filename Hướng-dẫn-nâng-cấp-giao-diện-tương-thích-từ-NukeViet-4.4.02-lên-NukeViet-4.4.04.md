@@ -1,3 +1,13 @@
+### Viết lại mã JS của module Statistics khi nâng cấp Chart.js lên v3.x
+
+Sửa file themes/ten-theme/modules/statistics/main.tpl nếu có
+
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L17-L74) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L17-L70)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L91-L123) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L87-L108)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L140-L197) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L125-L178)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L214-L271) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L195-L247)
+* Tìm đến đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/0ea8640578c281a3ac7fae4c997a0065de3098d7/themes/default/modules/statistics/main.tpl#L288-L345) và thay bằng đoạn mã như [ở đây](https://github.com/nukeviet/nukeviet/blob/a24b85fe7878015aa5bb61591e7bf818f543aa57/themes/default/modules/statistics/main.tpl#L264-L317)
+
 ### Hỗ trợ đặt khối quảng cáo vào kiểu hiển thị hai cột module news
 
 Mở file themes/ten-theme/modules/news/viewcat_two_column.tpl nếu có tìm
