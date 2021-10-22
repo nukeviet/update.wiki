@@ -1,3 +1,51 @@
+### Hỗ trợ đặt khối quảng cáo vào kiểu hiển thị hai cột module news
+
+Mở file themes/ten-theme/modules/news/viewcat_two_column.tpl nếu có tìm
+
+```html
+<!-- BEGIN: loopcat -->
+```
+
+Thêm xuống dưới
+
+```html
+<!-- BEGIN: block_topcat -->
+<div class="block-top clear">
+    {BLOCK_TOPCAT}
+</div>
+<!-- END: block_topcat -->
+```
+
+Tìm:
+
+```html
+<!-- END: loopcat -->
+```
+
+Thêm lên trên:
+
+```html
+<!-- BEGIN: block_bottomcat -->
+<div class="bottom-cat clear">
+    {BLOCK_BOTTOMCAT}
+</div>
+<!-- END: block_bottomcat -->
+```
+
+### Sửa giao diện tìm kiếm của news
+
+Mở themes/ten-theme/modules/news/search.tpl nếu có, tìm
+
+```html
+			<h3><a href="{LINK}" title="{TITLEROW}" {TARGET_BLANK}>{TITLEROW}</a></h3>
+```
+
+Thay thành
+
+```html
+			<h3><a href="{LINK}" title="{TITLE}" {TARGET_BLANK}>{TITLEROW}</a></h3>
+```
+
 ### Xóa google fonts khi thay đổi thiết lập giao diện
 
 Mở themes/ten-theme/config.php tìm
