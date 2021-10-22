@@ -5,8 +5,8 @@ Nếu giao diện của bạn có và cần sử dụng block themes/ten-theme/b
 1. Xóa nó, copy từ giao diện mặc định qua và xử lý lại giao diện theo nhu cầu của bạn. Cách này được khuyến nghị là đơn giản hơn cả.
 2. Cập nhật theo hướng dẫn này:
 
-* Xóa file themes/tên_theme/blocks/global.QR_code.ini
-* Sửa file themes/tên_theme/blocks/global.QR_code.php:
+* Xóa file themes/ten-theme/blocks/global.QR_code.ini
+* Sửa file themes/ten-theme/blocks/global.QR_code.php:
 
 Xóa 2 function: nv_block_qr_code_config và nv_block_qr_code_config_submit.
 
