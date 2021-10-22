@@ -19,19 +19,19 @@ Thay bằng:
 str_starts_with($current_page_url, NV_MY_DOMAIN) && $current_page_url = substr($current_page_url, strlen(NV_MY_DOMAIN));
 $block_config['selfurl'] = NV_MY_DOMAIN . nv_url_rewrite($current_page_url, true);
 ```
-* Sửa file themes/tên_theme/blocks/global.QR_code.tpl:
+* Sửa file themes/ten-theme/blocks/global.QR_code.tpl:
 
 Tìm và xóa:
 ```html
  data-level="{QRCODE.level}" data-ppp="{QRCODE.pixel_per_point}" data-of="{QRCODE.outer_frame}"
 ```
-* Sửa file themes/tên_theme/config.ini:
+* Sửa file themes/ten-theme/config.ini:
 
 Tìm và xóa:
 ```
 <config>a:3:{s:5:"level";s:1:"M";s:15:"pixel_per_point";i:4;s:11:"outer_frame";i:1;}</config>
 ```
-* Sửa file themes/tên_theme/js/main.js
+* Sửa file themes/ten-theme/js/main.js
 Tìm và xóa (trong function qrcodeLoad):
 ```js
  + "&l=" + $(a).data("level") + "&ppp=" + $(a).data("ppp") + "&of=" + $(a).data("of")
