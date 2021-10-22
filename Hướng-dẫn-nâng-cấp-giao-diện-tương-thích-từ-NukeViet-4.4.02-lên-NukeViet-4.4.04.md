@@ -1,9 +1,10 @@
 ### Xử lý block global.QR_code.php nếu giao diện có
 
-Nếu giao diện của bạn có và cần sử dụng block themes/ten-theme/blocks/global.QR_code.php thì có hai hướng xử lý:
+Nếu giao diện của bạn có và cần sử dụng block themes/ten-theme/blocks/global.QR_code.php thì có ba hướng xử lý:
 
-1. Xóa nó, copy từ giao diện mặc định qua và xử lý lại giao diện theo nhu cầu của bạn. Cách này được khuyến nghị là đơn giản hơn cả.
-2. Cập nhật theo hướng dẫn này:
+1. Cài lại thư viện endroid/qrcode: `composer require endroid/qrcode`. Bằng cách này bạn không phải sửa block nữa nhưng sẽ yêu cầu máy chủ hỗ trợ PHP >= 7.1
+2. Xóa nó, copy từ giao diện mặc định qua và xử lý lại giao diện theo nhu cầu của bạn.
+3. Cập nhật theo hướng dẫn này:
 
 * Xóa file themes/ten-theme/blocks/global.QR_code.ini
 * Sửa file themes/ten-theme/blocks/global.QR_code.php:
