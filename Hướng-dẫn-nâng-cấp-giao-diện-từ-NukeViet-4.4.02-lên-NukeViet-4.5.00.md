@@ -1,6 +1,46 @@
 Ghi chú: Hướng dẫn này được viết cho các bạn sửa giao diện mặc định của NukeViet. Với các giao diện tự xây dựng, các bạn cần dựa vào đây để chỉnh sửa cho phù hợp.
 
-# 1. themes/ten-theme/js/main.js
+# Xử lý block global.QR_code.php nếu giao diện có
+
+Nếu giao diện của bạn có và cần sử dụng block themes/ten-theme/blocks/global.QR_code.php thì có ba hướng xử lý:
+
+1. Cài lại thư viện endroid/qrcode: `composer require endroid/qrcode`. Bằng cách này bạn không phải sửa block nữa nhưng sẽ yêu cầu máy chủ hỗ trợ PHP >= 7.1
+2. Xóa nó, copy từ giao diện mặc định qua và xử lý lại giao diện theo nhu cầu của bạn.
+3. Cập nhật theo hướng dẫn này:
+
+* Xóa file themes/ten-theme/blocks/global.QR_code.ini
+* Sửa file themes/ten-theme/blocks/global.QR_code.php:
+
+Xóa 2 function: nv_block_qr_code_config và nv_block_qr_code_config_submit.
+
+Tìm đến:
+```php
+$block_config['selfurl'] = NV_MAIN_DOMAIN . nv_url_rewrite($current_page_url, true);
+```
+Thay bằng:
+```php
+str_starts_with($current_page_url, NV_MY_DOMAIN) && $current_page_url = substr($current_page_url, strlen(NV_MY_DOMAIN));
+$block_config['selfurl'] = NV_MY_DOMAIN . nv_url_rewrite($current_page_url, true);
+```
+* Sửa file themes/ten-theme/blocks/global.QR_code.tpl:
+
+Tìm và xóa:
+```html
+ data-level="{QRCODE.level}" data-ppp="{QRCODE.pixel_per_point}" data-of="{QRCODE.outer_frame}"
+```
+* Sửa file themes/ten-theme/config.ini:
+
+Tìm và xóa:
+```
+<config>a:3:{s:5:"level";s:1:"M";s:15:"pixel_per_point";i:4;s:11:"outer_frame";i:1;}</config>
+```
+* Sửa file themes/ten-theme/js/main.js
+Tìm và xóa (trong function qrcodeLoad):
+```js
+ + "&l=" + $(a).data("level") + "&ppp=" + $(a).data("ppp") + "&of=" + $(a).data("of")
+```
+
+# themes/ten-theme/js/main.js
 Thêm lên trên cùng:
 ```js
 var gEInterval,
@@ -15,7 +55,7 @@ var gEInterval,
 Xem các nội dung nêu trên tại đây:
 https://github.com/nukeviet/nukeviet/blob/nukeviet4.5/themes/default/js/main.js
 
-# 2. themes/ten-theme/theme.php
+# themes/ten-theme/theme.php
 Thêm ngay trên cùng:
 ```php
 $theme_config = [
@@ -79,7 +119,7 @@ Thêm lên trên:
 ```
 Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/theme.php#L357L365)
 
-# 3. themes/ten-theme/layout/footer_only.tpl
+# themes/ten-theme/layout/footer_only.tpl
 Tìm đến:
 ```html
 <!-- BEGIN: lt_ie9 --><p class="chromeframe">{LANG.chromeframe}</p><!-- END: lt_ie9 -->
@@ -119,7 +159,7 @@ Thêm lên trên:
 ```
 Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/layout/footer_only.tpl#L8L27)
 
-# 4. themes/ten-theme/css/style.css
+# themes/ten-theme/css/style.css
 Tìm đến:
 ```css
 @font-face {
@@ -255,7 +295,7 @@ Thêm xuống dưới cùng:
 Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.css#L2235L2271)
 
 
-# 5. themes/ten-theme/css/style.responsive.css
+# themes/ten-theme/css/style.responsive.css
 Tìm đến khu vực:
 ```css
 @media (max-width: 499.98px) {
@@ -271,7 +311,7 @@ Thêm vào trong:
 ```
 Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/default/css/style.responsive.css#L226L229)
 
-# 6. themes/mobile_default/layout/header_only.tpl
+# themes/mobile_default/layout/header_only.tpl
 Tìm đến:
 ```html
 <script type="application/ld+json">
@@ -285,7 +325,7 @@ Thêm lên trên:
 ```
 Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038a8c90bf86d05312d605258e0/themes/mobile_default/layout/header_only.tpl#L16)
 
-# 7. Tích hợp reCaptcha v3
+# Tích hợp reCaptcha v3
 - Sửa ở các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_form.tpl.
 Tìm đến FORM có chứa các mã hiển thị captcha, ví dụ:
 ```html
@@ -317,7 +357,7 @@ Xem mẫu [ở đây](https://github.com/nukeviet/nukeviet/blob/0a6df6f87d7dc038
 
 Ngoài ra cần tham khảo cách chỉnh sửa các files php khác [tại đây](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%E1%BB%AB-NukeViet-4.4.02-l%C3%AAn-NukeViet-4.5.00#4-t%C3%ADch-h%E1%BB%A3p-recaptcha-v3)
 
-# 8. Thay NV_BASE_SITEURL thành NV_STATIC_URL
+# Thay NV_BASE_SITEURL thành NV_STATIC_URL
 (Không bắt buộc làm việc này nếu code của bạn chỉ có 1 hosting duy nhất)
 
 Tìm tất cả:
@@ -347,7 +387,7 @@ Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) tha
 {NV_STATIC_URL}themes
 ```
 
-# 9. rel="noopener noreferrer nofollow"
+# rel="noopener noreferrer nofollow"
 Vì lý do bảo mật, hệ thống tự động thêm rel="noopener noreferrer nofollow" vào các link chuyển hướng đến một site khác.
 Để tránh việc thêm này bạn cần tự thêm vào link đoạn sau:
 ```
