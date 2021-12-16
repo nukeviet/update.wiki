@@ -74,12 +74,11 @@ $reCaptchaPass = (!empty($global_config['recaptcha_sitekey']) and !empty($global
 Tìm đến khu vực xác thực captcha, thường là ở quanh khu vực có từ khóa "nv_capcha_txt", sửa thành:
 ```php
     unset($fcaptcha);
-    // Xác định giá trị của captcha nhập vào nếu sử dụng reCaptcha
     if ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass) {
+        // Xác định giá trị của captcha nhập vào nếu sử dụng reCaptcha
         $fcaptcha = $nv_Request->get_title('g-recaptcha-response', 'post', '');
-    }
-    // Xác định giá trị của captcha nhập vào nếu sử dụng captcha hình
-    elseif ($module_config[$module_name]['captcha_type'] == 'captcha') {
+    } elseif ($module_config[$module_name]['captcha_type'] == 'captcha') {
+        // Xác định giá trị của captcha nhập vào nếu sử dụng captcha hình
         $fcaptcha = $nv_Request->get_title('fcode', 'post', '');
     }
 
