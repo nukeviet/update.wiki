@@ -39,6 +39,7 @@ Xem ví dụ tại: https://github.com/nukeviet/nukeviet/blob/38a817001e7961f083
 
 # 3. Lỗi Cross-site Scripting (XSS) tiềm ẩn
 (Việc chỉnh sửa theo hướng dẫn dưới đây không còn là bắt buộc sau khi cập nhật [ở đây](https://github.com/nukeviet/nukeviet/commit/c01df557c79a7d77fda31d1e93904d0231a6b74f) - 22/04/2022) 
+
 Tìm tất cả:
 ```php
 nv_rss_generate($channel, $items);
