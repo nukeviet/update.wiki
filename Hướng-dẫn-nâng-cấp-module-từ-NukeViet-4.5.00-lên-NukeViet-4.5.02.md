@@ -1,0 +1,11 @@
+Xem hướng dẫn nâng cấp module lên 4.5.00 [tại đây](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%E1%BB%AB-NukeViet-4.4.02-l%C3%AAn-NukeViet-4.5.00)
+
+### Chỉnh sửa để chức năng lọc mã html nguy hiểm hoạt động trước khi submit form
+
+Lưu ý 2 vấn đề:
+- `input[type=submit]` của các html-form không được có thuộc tính `[name=submit]`
+- Trong html-form không được có Element có `[name=submit]`
+
+Do đó bạn cần tìm và đổi tên các nút submit của form, và tìm các thẻ input của form nếu có `[name=submit]` cần đổi sang giá trị khác
+
+> Lưu ý: Phần này không bắt buộc phải thực hiện
