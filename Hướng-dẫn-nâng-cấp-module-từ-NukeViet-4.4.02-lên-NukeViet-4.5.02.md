@@ -48,7 +48,76 @@ $atomlink = NV_BASE_SITEURL . "index.php?" . NV_LANG_VARIABLE . "=" . NV_LANG_DA
 nv_rss_generate($channel, $items, $atomlink);
 ```
 
-## 4. Tích hợp reCaptcha v3
+## 4. Tích hợp reCaptcha v3, chuyển captcha về quản lý tập trung
+
+Bước này cần xác định xem module của bạn dùng duy nhất một cấu hình captcha hay có nhiều khu vực, mỗi khu vực có một cấu hình captcha độc lập nhau. Sau đó bạn làm theo một trong hai cách sau
+
+### Nếu dùng chung một cấu hình captcha duy nhất
+
+- Thêm vào cơ sở dữ liệu
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'tên_module', 'captcha_type', 'captcha');
+```
+
+- Xóa toàn bộ phần cấu hình captcha của module (Nếu có)
+- Ở khu vực kiểm tra captcha (khu vực kiểm tra submit form có chứa captcha) chỉnh lại dạng như sau:
+
+```php
+unset($fcaptcha);
+if ($module_captcha == 'recaptcha') {
+    // Xác định giá trị của captcha nhập vào nếu sử dụng reCaptcha
+    $fcaptcha = $nv_Request->get_title('g-recaptcha-response', 'post', '');
+} elseif ($module_captcha == 'captcha') {
+    // Xác định giá trị của captcha nhập vào nếu sử dụng captcha hình
+    $fcaptcha = $nv_Request->get_title('fcode', 'post', '');
+}
+
+// Kiểm tra tính hợp lệ của captcha nhập vào, nếu không hợp lệ => thông báo lỗi
+if (isset($fcaptcha) and !nv_capcha_txt($fcaptcha, $module_captcha)) {
+    // Xử lý khi lỗi captcha. Code bên dưới là một ví dụ (tùy hướng xử lý ở module của bạn)
+    nv_jsonOutput([
+        'status' => 'error',
+        'input' => ($module_captcha == 'recaptcha') ? '' : 'fcode',
+        'mess' => ($module_captcha == 'recaptcha') ? $lang_global['securitycodeincorrect1'] : $lang_global['securitycodeincorrect']
+    ]);
+
+    // Hoặc
+    $error = ($module_captcha == 'recaptcha') ? $lang_global['securitycodeincorrect1'] : $lang_global['securitycodeincorrect'];
+}
+```
+
+> Lưu ý: Nếu đoạn code xử lý nằm ở trong hàm cần gọi biến toàn cục `global $module_captcha;`
+
+- Ở function hiển thị captcha (thường ở trong file modules/tên_module/theme.php) cần chỉnh sửa dạng như sau
+
+```php
+if ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 3) {
+    // Nếu dùng reCaptcha v3
+    // Xuất recaptcha v3 ví dụ
+    $xtpl->parse('main.recaptcha3');
+} elseif ($module_captcha == 'recaptcha' and $global_config['recaptcha_ver'] == 2) {
+    // Nếu dùng reCaptcha v2
+    // Đoạn code cũ của bạn dùng để xuất recaptcha v2, ví dụ
+    $xtpl->assign('RECAPTCHA_ELEMENT', 'recaptcha' . nv_genpass(8));
+    $xtpl->assign('N_CAPTCHA', $lang_global['securitycode1']);
+    $xtpl->parse('main.recaptcha');
+} elseif ($module_captcha == 'captcha') {
+    // Nếu dùng captcha hình
+    // Code xuất captcha hình (captcha mặc định cũ của bạn) ví dụ
+    $xtpl->assign('GFX_WIDTH', NV_GFX_WIDTH);
+    $xtpl->assign('GFX_HEIGHT', NV_GFX_HEIGHT);
+    $xtpl->assign('NV_BASE_SITEURL', NV_BASE_SITEURL);
+    $xtpl->assign('CAPTCHA_REFRESH', $lang_global['captcharefresh']);
+    $xtpl->assign('NV_GFX_NUM', NV_GFX_NUM);
+    $xtpl->parse('main.captcha');
+}
+```
+
+> Lưu ý: Nếu đoạn code xử lý nằm ở trong hàm cần gọi biến toàn cục `global $module_captcha;`
+
+### Nếu có nhiều khu vực, mỗi khu vực có một cấu hình captcha độc lập nhau
+
 Việc quản lý captcha di chuyển từ cấu hình chung toàn site đến cấu hình từng module.
 Do đó sẽ không còn 2 biến toàn cục $global_config['captcha_type'] và $global_config['gfx_chk'].
 Thêm biến toàn cục mới $global_config['recaptcha_ver'] có giá trị là phiên bản recaptcha được áp dụng (2 hay 3).
