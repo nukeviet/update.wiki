@@ -214,7 +214,19 @@ div có chứa id="{RECAPTCHA_ELEMENT}" thay bằng:
 <div id="{RECAPTCHA_ELEMENT}" data-toggle="recaptcha" data-pnum="4" data-btnselector="[type=submit]"></div>
 ```
 Trong đó giá trị của data-pnum bằng số bước ngược lên kể từ phần tử này đến khi gặp thẻ FORM (chính là pnum của nv_recaptcha_elements.push ngay dưới), data-btnselector là selector nhận diện nút submit của FORM.
-Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>)
+Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>) ví dụ xóa
+
+```html
+<script type="text/javascript">
+nv_recaptcha_elements.push({
+    id: "{RECAPTCHA_ELEMENT}",
+    <!-- BEGIN: smallbtn -->size: "compact",<!-- END: smallbtn -->
+    btn: $('[type="submit"]', $('#{RECAPTCHA_ELEMENT}').parent().parent().parent().parent()),
+    pnum: 4,
+    btnselector: '[type="submit"]'
+})
+</script>
+```
 
 ## 5. Thay NV_BASE_SITEURL thành NV_STATIC_URL
 (Không bắt buộc làm việc này nếu code của bạn chỉ có 1 hosting duy nhất)
