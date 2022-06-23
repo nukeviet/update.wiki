@@ -160,50 +160,59 @@ $reCaptchaPass = (!empty($global_config['recaptcha_sitekey']) and !empty($global
 
 Tìm đến khu vực xác thực captcha, thường là ở quanh khu vực có từ khóa "nv_capcha_txt", sửa thành:
 ```php
-    unset($fcaptcha);
-    if ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass) {
-        // Xác định giá trị của captcha nhập vào nếu sử dụng reCaptcha
-        $fcaptcha = $nv_Request->get_title('g-recaptcha-response', 'post', '');
-    } elseif ($module_config[$module_name]['captcha_type'] == 'captcha') {
-        // Xác định giá trị của captcha nhập vào nếu sử dụng captcha hình
-        $fcaptcha = $nv_Request->get_title('fcode', 'post', '');
-    }
+unset($fcaptcha);
+if ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass) {
+    // Xác định giá trị của captcha nhập vào nếu sử dụng reCaptcha
+    $fcaptcha = $nv_Request->get_title('g-recaptcha-response', 'post', '');
+} elseif ($module_config[$module_name]['captcha_type'] == 'captcha') {
+    // Xác định giá trị của captcha nhập vào nếu sử dụng captcha hình
+    $fcaptcha = $nv_Request->get_title('fcode', 'post', '');
+}
 
-    // Kiểm tra tính hợp lệ của captcha nhập vào, nếu không hợp lệ => thông báo lỗi
-    if (isset($fcaptcha) and !nv_capcha_txt($fcaptcha, $module_config[$module_name]['captcha_type'])) {
-        nv_jsonOutput([
-            'status' => 'error',
-            'input' => ($module_config[$module_name]['captcha_type'] == 'recaptcha') ? '' : 'fcode',
-            'mess' => ($module_config[$module_name]['captcha_type'] == 'recaptcha') ? $lang_global['securitycodeincorrect1'] : $lang_global['securitycodeincorrect']
-        ]);
-    }
+// Kiểm tra tính hợp lệ của captcha nhập vào, nếu không hợp lệ => thông báo lỗi
+if (isset($fcaptcha) and !nv_capcha_txt($fcaptcha, $module_config[$module_name]['captcha_type'])) {
+    nv_jsonOutput([
+        'status' => 'error',
+        'input' => ($module_config[$module_name]['captcha_type'] == 'recaptcha') ? '' : 'fcode',
+        'mess' => ($module_config[$module_name]['captcha_type'] == 'recaptcha') ? $lang_global['securitycodeincorrect1'] : $lang_global['securitycodeincorrect']
+    ]);
+}
 ```
+
+> Chú ý: Trong ví dụ trên bạn cần thay biến `$module_config[$module_name]['captcha_type']` bằng biến chứa cấu hình captcha tương ứng ví dụ
+
+```php
+$module_config[$module_name]['captcha1_type']
+$module_config[$module_name]['captcha2_type']
+$global_array_config['captcha1_type']
+$global_array_config['captcha2_type']
+```
+
+tùy kiểu bạn quản lý.
 
 - Sửa ở khu vực quản lý hiển thị captcha, thường ở trong các file kiểu như modules/ten_module/theme.php
 Chỗ nào có:
 ```php
-    if ($global_config['captcha_type'] == 2) {
-        ...
-        $xtpl->parse('main.recaptcha');
-    }
+if ($global_config['captcha_type'] == 2) {
+    ...
+    $xtpl->parse('main.recaptcha');
+}
 ```
 Thay bằng:
 ```php
-    // Thêm vào global 3 biến toàn cục này (nếu chưa có)
-    global $global_config, $module_config, $module_name;
+// Thêm vào global 3 biến toàn cục này (nếu chưa có)
+global $global_config, $module_config, $module_name;
 
-    // Xác định có áp dụng reCaptcha hay không
-    $reCaptchaPass = (!empty($global_config['recaptcha_sitekey']) and !empty($global_config['recaptcha_secretkey']) and ($global_config['recaptcha_ver'] == 2 or $global_config['recaptcha_ver'] == 3));
+// Xác định có áp dụng reCaptcha hay không
+$reCaptchaPass = (!empty($global_config['recaptcha_sitekey']) and !empty($global_config['recaptcha_secretkey']) and ($global_config['recaptcha_ver'] == 2 or $global_config['recaptcha_ver'] == 3));
 
+if ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass and $global_config['recaptcha_ver'] == 3) {
     // Nếu dùng reCaptcha v3
-    if ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass and $global_config['recaptcha_ver'] == 3) {
-        $xtpl->parse('main.recaptcha3');
-    }
+    $xtpl->parse('main.recaptcha3');
+} elseif ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass and $global_config['recaptcha_ver'] == 2) {
     // Nếu dùng reCaptcha v2
-    elseif ($module_config[$module_name]['captcha_type'] == 'recaptcha' and $reCaptchaPass and $global_config['recaptcha_ver'] == 2) {
-        ...
-        $xtpl->parse('main.recaptcha');
-    }
+    $xtpl->parse('main.recaptcha');
+}
 ```
 
 ### Sửa ở các file tpl hiển thị captcha (áp dụng chung cho cả trường hợp dùng chung cấu hình tập trung hay cấu hình riêng)
