@@ -188,15 +188,19 @@ Thay bằng:
     }
 ```
 
-- Sửa ở các file tpl hiển thị captcha, ví dụ: themes/default/module/users/login_form.tpl.
-Tìm đến FORM có chứa các mã hiển thị captcha, ví dụ:
+### Sửa ở các file tpl hiển thị captcha (áp dụng chung cho cả trường hợp dùng chung cấu hình tập trung hay cấu hình riêng)
+
+Tìm đến FORM có chứa các mã hiển thị captcha bổ sung `<!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->` vào trong thẻ `<form>`. Ví dụ:
+
 ```html
-<form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate>
+<form action="{USER_LOGIN}">
 ```
-Thay bằng:
+Sửa lại thành:
+
 ```html
-<form action="{USER_LOGIN}" method="post" onsubmit="return login_validForm(this);" autocomplete="off" novalidate<!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
+<form action="{USER_LOGIN}"<!-- BEGIN: recaptcha3 --> data-recaptcha3="1"<!-- END: recaptcha3 -->>
 ```
+
 Tìm đến đoạn kiểu như:
 ```html
 <!-- BEGIN: recaptcha -->
