@@ -1,4 +1,4 @@
-# 1. URL chính tắc: $page_url, $base_url và $canonicalUrl
+## 1. URL chính tắc: $page_url, $base_url và $canonicalUrl
 - $page_url là đường dẫn tuyệt đối từ thư mục gốc của site đến trang đang xử lý, bao gồm cả số trang (nếu có).
 - $base_url là đường dẫn tuyệt đối từ thư mục gốc của site đến trang đang xử lý, không bao gồm số trang.
 - $canonicalUrl là url chính tắc đến trang đang xử lý, là tổ hợp của NV_MAIN_DOMAIN và $page_url.
@@ -21,7 +21,7 @@ if ($page > 1) {
 $canonicalUrl = getCanonicalUrl($page_url);
 ```
 
-# 2.Đánh số trang
+## 2.Đánh số trang
 Bắt buộc sử dụng betweenURLs - hàm kiểm tra việc đánh số trang và xác định trang trước, trang sau.
 Ở trang cần đánh số trang, sau khi tính được tổng số item để chia trang xong, cần thêm ngay xuống dưới:
 ```php
@@ -37,7 +37,7 @@ Trong đó:
 - $prevPage và $nextPage: là 2 biến toàn cục được cập nhật sau khi gọi hàm betweenURLs
 Xem ví dụ tại: https://github.com/nukeviet/nukeviet/blob/38a817001e7961f08379e5a7a90ede0596a3084a/modules/news/funcs/main.php#L64
 
-# 3. Lỗi Cross-site Scripting (XSS) tiềm ẩn
+## 3. Lỗi Cross-site Scripting (XSS) tiềm ẩn
 Tìm tất cả:
 ```php
 nv_rss_generate($channel, $items);
@@ -48,7 +48,7 @@ $atomlink = NV_BASE_SITEURL . "index.php?" . NV_LANG_VARIABLE . "=" . NV_LANG_DA
 nv_rss_generate($channel, $items, $atomlink);
 ```
 
-# 4. Tích hợp reCaptcha v3
+## 4. Tích hợp reCaptcha v3
 Việc quản lý captcha di chuyển từ cấu hình chung toàn site đến cấu hình từng module.
 Do đó sẽ không còn 2 biến toàn cục $global_config['captcha_type'] và $global_config['gfx_chk'].
 Thêm biến toàn cục mới $global_config['recaptcha_ver'] có giá trị là phiên bản recaptcha được áp dụng (2 hay 3).
@@ -143,7 +143,7 @@ div có chứa id="{RECAPTCHA_ELEMENT}" thay bằng:
 Trong đó giá trị của data-pnum bằng số bước ngược lên kể từ phần tử này đến khi gặp thẻ FORM (chính là pnum của nv_recaptcha_elements.push ngay dưới), data-btnselector là selector nhận diện nút submit của FORM.
 Xóa toàn bộ đoạn mã javascript ở dưới (<script type="text/javascript">...</script>)
 
-# 5. Thay NV_BASE_SITEURL thành NV_STATIC_URL
+## 5. Thay NV_BASE_SITEURL thành NV_STATIC_URL
 (Không bắt buộc làm việc này nếu code của bạn chỉ có 1 hosting duy nhất)
 
 Tìm tất cả:
@@ -195,7 +195,7 @@ Nếu đó là đường dẫn đến file tĩnh (js, css, jpg, png, gif...) tha
 {NV_STATIC_URL}themes
 ```
 
-# 6. rel="noopener noreferrer nofollow"
+## 6. rel="noopener noreferrer nofollow"
 Vì lý do bảo mật, hệ thống tự động thêm rel="noopener noreferrer nofollow" vào các link chuyển hướng đến một site khác.
 Để tránh việc thêm này bạn cần tự thêm vào link đoạn sau:
 ```
@@ -217,7 +217,7 @@ $sql_create_module[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module,
 $sql_create_module[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'captcha_type_comm', 'captcha')";
 ```
 
-## Chỉnh sửa để chức năng lọc mã html nguy hiểm hoạt động trước khi submit form
+## 8. Chỉnh sửa để chức năng lọc mã html nguy hiểm hoạt động trước khi submit form
 
 Lưu ý 2 vấn đề:
 - `input[type=submit]` của các html-form không được có thuộc tính `[name=submit]`
