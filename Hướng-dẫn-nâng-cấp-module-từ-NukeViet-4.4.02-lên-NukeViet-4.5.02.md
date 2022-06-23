@@ -202,7 +202,7 @@ Vì lý do bảo mật, hệ thống tự động thêm rel="noopener noreferrer
 rel="dofollow"
 ```
 
-# 7. Thêm cấu hình bình luận
+## 7. Thêm cấu hình bình luận
 
 Nếu module của bạn có chức năng bình luận, tức trong file action_mysql.php có dòng này
 
@@ -217,4 +217,12 @@ $sql_create_module[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module,
 $sql_create_module[] = 'INSERT INTO ' . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES ('" . $lang . "', '" . $module_name . "', 'captcha_type_comm', 'captcha')";
 ```
 
+## Chỉnh sửa để chức năng lọc mã html nguy hiểm hoạt động trước khi submit form
 
+Lưu ý 2 vấn đề:
+- `input[type=submit]` của các html-form không được có thuộc tính `[name=submit]`
+- Trong html-form không được có Element có `[name=submit]`
+
+Do đó bạn cần tìm và đổi tên các nút submit của form, và tìm các thẻ input của form nếu có `[name=submit]` cần đổi sang giá trị khác
+
+> Lưu ý: Phần này không bắt buộc phải thực hiện
