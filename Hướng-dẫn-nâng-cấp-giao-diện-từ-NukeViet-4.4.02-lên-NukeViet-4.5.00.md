@@ -513,3 +513,7 @@ Thay lại thành
      </div>
 </div>
 ```
+
+**Cập nhật sendmail.tpl**
+
+Thay toàn bộ nội dung file sendmail.tpl bằng nội dung của file themes/default/modules/news/sendmail.tpl
