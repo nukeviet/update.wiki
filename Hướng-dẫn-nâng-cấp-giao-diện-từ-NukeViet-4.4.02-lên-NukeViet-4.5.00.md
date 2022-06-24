@@ -364,18 +364,6 @@ Thay toàn bộ nội dung file content.tpl bằng nội dung của file themes/
 
 **Cập nhật detail.tpl**
 
-- Tìm 
-
-```html
-        <span class="hidden hide d-none" itemprop="dateModified">{SCHEMA_DATEPUBLISHED}</span>
-```
-
-Thêm xuống dưới
-
-```html
-        <span class="hidden hide d-none" itemprop="description">{SCHEMA_HEADLINE}</span>
-```
-
 - Tìm
 
 ```html
