@@ -522,6 +522,114 @@ Thay toàn bộ nội dung file sendmail.tpl bằng nội dung của file themes
 
 Nếu giao diện của bạn tồn tại file themes/ten-theme/js/news.js thì làm như sau:
 
+- Tìm 
+
+```js
+    $('[data-toggle="collapsepdf"]').each(function() {
+        $('#' + $(this).attr('id')).on('shown.bs.collapse', function() {
+            $(this).find('iframe').attr('src', $(this).data('src'));
+        });
+    });
+```
+
+Thay thành
+
+```js
+    // Xem file đính kèm
+    $('[data-toggle="collapsefile"]').each(function() {
+        $('#' + $(this).attr('id')).on('show.bs.collapse', function() {
+            if ('false' == $(this).attr('data-loaded')) {
+                $(this).attr('data-loaded', 'true')
+                $(this).find('iframe').attr('src', $(this).data('src'))
+            }
+        })
+    })
+```
+
+- Tìm
+
+```js
+    $('[data-toggle="newsattachimage"]').click(function(e) {
+        e.preventDefault();
+        modalShow('', '<div class="text-center"><img src="' + $(this).data('src') + '" style="max-width: 100%;"/></div>');
+    });
+```
+
+Thay thành
+
+```js
+    // Xem ảnh đính kèm
+    $('[data-toggle="newsattachimage"]').click(function(e) {
+        e.preventDefault();
+        modalShow('', '<div class="text-center"><img src="' + $(this).data('src') + '" style="max-width: 100%; height: auto;"/></div>');
+    });
+```
+
+- Tìm
+
+```js
+$(window).on('load', function() {
+```
+
+Thêm lên bên trên
+
+```js
+function newsSendMailModal(fm, url, sess) {
+    var loaded = $(fm).attr('data-loaded');
+    if ('false' == loaded) {
+        $.ajax({
+            type: 'POST',
+            cache: !1,
+            url: url,
+            data: 'checkss=' + sess,
+            success: function(e) {
+                $('.modal-body', $(fm)).html(e);
+                if ($('[data-toggle=recaptcha]', $(fm)).length) {
+                    reCaptcha2Recreate($(fm));
+                    "undefined" != typeof grecaptcha ? reCaptcha2OnLoad() : reCaptcha2ApiLoad()
+                } else if ($("[data-recaptcha3]", $(fm)).length && "undefined" === typeof grecaptcha) {
+                    reCaptcha3ApiLoad()
+                }
+                $(fm).attr('data-loaded', 'true');
+                $(fm).modal('show')
+            }
+        })
+    } else {
+        $(fm).modal('show')
+    }
+}
+
+function newsSendMail(event, form) {
+    event.preventDefault();
+    var a = $("[name=friend_email]", form).val();
+    a = trim(strip_tags(a));
+    $("[name=friend_email]", form).val(a);
+    if (!nv_mailfilter.test(a)) return alert($("[name=friend_email]", form).data("error")), $("[name=friend_email]", form).focus(), !1;
+    a = $("[name=your_name]", form).val();
+    a = trim(strip_tags(a));
+    $("[name=your_name]", form).val(a);
+    if ("" == a || !nv_uname_filter.test(a)) return alert($("[name=your_name]", form).data("error")), $("[name=your_name]", form).focus(), !1;
+    if ($("[name=nv_seccode]", form).length && (a = $("[name=nv_seccode]", form).val(), a.length != parseInt($("[name=nv_seccode]", form).attr("maxlength")) || !/^[a-z0-9]+$/i.test(a))) return alert($("[name=nv_seccode]", form).data("error")), $("[name=nv_seccode]", form).focus(), !1;
+    $("[name=your_message]", form).length && $("[name=your_message]", form).val(trim(strip_tags($("[name=your_message]", form).val())));
+    a = $(form).serialize();
+    $("input,button,textarea", form).prop("disabled", !0);
+    $.ajax({
+        type: $(form).prop("method"),
+        cache: !1,
+        url: $(form).prop("action"),
+        data: a,
+        dataType: "json",
+        success: function(b) {
+            $("input,button,textarea", form).prop("disabled", !1);
+            var c = $("[onclick*='change_captcha']", form);
+            c && c.click();
+            ($("[data-toggle=recaptcha]", form).length || $("[data-recaptcha3]", $(form).parent()).length) && change_captcha();
+            "error" == b.status ? (alert(b.mess), b.input && $("[name=" + b.input + "]", form).focus()) : (alert(b.mess), $("[name=friend_email]", form).val(''), $("[name=your_message]", form).length && $("[name=your_message]", form).val(''), $("[data-dismiss=modal]", form).click())
+        }
+    })
+}
+```
+
 # Cập nhật theme.php giao diện module news
 
 Nếu giao diện của bạn tồn tại file themes/ten-theme/modules/news/theme.php thì làm như sau:
