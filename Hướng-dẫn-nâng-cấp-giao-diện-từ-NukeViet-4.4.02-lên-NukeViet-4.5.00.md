@@ -517,3 +517,11 @@ Thay lại thành
 **Cập nhật sendmail.tpl**
 
 Thay toàn bộ nội dung file sendmail.tpl bằng nội dung của file themes/default/modules/news/sendmail.tpl
+
+# Cập nhật js giao diện module news
+
+Nếu giao diện của bạn tồn tại file themes/ten-theme/js/news.js thì làm như sau:
+
+# Cập nhật theme.php giao diện module news
+
+Nếu giao diện của bạn tồn tại file themes/ten-theme/modules/news/theme.php thì làm như sau:
