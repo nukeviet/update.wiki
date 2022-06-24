@@ -353,3 +353,163 @@ Vì lý do bảo mật, hệ thống tự động thêm rel="noopener noreferrer
 ```
 rel="dofollow"
 ```
+
+# Cập nhật tpl giao diện module news
+
+Nếu giao diện của bạn tồn tại thư mục themes/ten-theme/modules/news thì vào thư mục themes/ten-theme/modules/news, làm các bước sau đối với các file tpl trong thư mục đó:
+
+**Cập nhật content.tpl**
+
+Thay toàn bộ nội dung file content.tpl bằng nội dung của file themes/default/modules/news/content.tpl
+
+**Cập nhật detail.tpl**
+
+- Tìm 
+
+```html
+        <span class="hidden hide d-none" itemprop="dateModified">{SCHEMA_DATEPUBLISHED}</span>
+```
+
+Thêm xuống dưới
+
+```html
+        <span class="hidden hide d-none" itemprop="description">{SCHEMA_HEADLINE}</span>
+```
+
+- Tìm
+
+```html
+                    <li><a class="dimgray" rel="nofollow" title="{LANG.sendmail}" href="javascript:void(0);" onclick="nv_open_browse('{URL_SENDMAIL}','{TITLE}',650,500,'resizable=no,scrollbars=yes,toolbar=no,location=no,status=no');return false"><em class="fa fa-envelope fa-lg">&nbsp;</em></a></li>
+```
+
+Thay lại thành
+
+```html
+                    <li><a class="dimgray" title="{LANG.sendmail}" href="javascript:void(0);" onclick="newsSendMailModal('#newsSendMailModal', '{URL_SENDMAIL}', '{CHECKSESSION}');"><em class="fa fa-envelope fa-lg">&nbsp;</em></a></li>
+                    <!-- START FORFOOTER -->
+<div class="modal fade" id="newsSendMailModal" tabindex="-1" role="dialog" data-loaded="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">{LANG.sendmail}</h4>
+            </div>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+</div>
+                    <!-- END FORFOOTER -->
+```
+
+- Tìm toàn bộ nội dung trong cặp `<!-- BEGIN: files -->` và <!-- END: files --> thay lại thành
+
+```html
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <i class="fa fa-download"></i> <strong>{LANG.files}</strong>
+            </div>
+            <div class="list-group news-download-file">
+                <!-- BEGIN: loop -->
+                <div class="list-group-item">
+                    <!-- BEGIN: show_quick_viewfile -->
+                    <span class="badge">
+                        <a role="button" data-toggle="collapse" href="#file-{FILE.key}" aria-expanded="false" aria-controls="file-{FILE.key}">
+                            <i class="fa fa-eye" data-rel="tooltip" data-content="{LANG.preview}"></i>
+                        </a>
+                    </span>
+                    <!-- END: show_quick_viewfile -->
+                    <!-- BEGIN: show_quick_viewimg -->
+                    <span class="badge">
+                        <a href="javascript:void(0)" data-src="{FILE.src}" data-toggle="newsattachimage">
+                            <i class="fa fa-eye" data-rel="tooltip" data-content="{LANG.preview}"></i>
+                        </a>
+                    </span>
+                    <!-- END: show_quick_viewimg -->
+                    <a href="{FILE.url}" title="{FILE.titledown} {FILE.title}" download>{FILE.titledown}: <strong>{FILE.title}</strong></a>
+                    <!-- BEGIN: content_quick_viewfile -->
+                    <div class="clearfix"></div>
+                    <div class="collapse" id="file-{FILE.key}" data-src="{FILE.urlfile}" data-toggle="collapsefile" data-loaded="false">
+                        <div class="well margin-top">
+                            <iframe height="600" scrolling="yes" src="" width="100%"></iframe>
+                        </div>
+                    </div>
+                    <!-- END: content_quick_viewfile -->
+                </div>
+                <!-- END: loop -->
+            </div>
+        </div>
+```
+
+- Tìm toàn bộ nội dung trong cặp thẻ `<!-- BEGIN: allowed_rating -->` và `<!-- END: allowed_rating -->` thay lại thành
+
+```html
+<div class="news_column panel panel-default">
+    <div class="panel-body">
+        <form id="form3B" action="">
+            <div class="h5 clearfix">
+                <p id="stringrating">{STRINGRATING}</p>
+                <!-- BEGIN: data_rating -->
+                <span itemscope itemtype="https://schema.org/AggregateRating">
+                    <span class="hidden d-none hide" itemprop="itemReviewed" itemscope itemtype="https://schema.org/CreativeWorkSeries">
+                        <span class="hidden d-none hide" itemprop="name">{DETAIL.title}</span>
+                    </span>
+                    {LANG.rating_average}:
+                    <span id="numberrating" itemprop="ratingValue">{DETAIL.numberrating}</span> -
+                    <span id="click_rating" itemprop="ratingCount">{DETAIL.click_rating}</span> {LANG.rating_count}
+                    <span class="hidden d-none hide" itemprop="bestRating">5</span>
+                </span>
+                <!-- END: data_rating -->
+                <div style="padding: 5px;">
+                    <!-- BEGIN: star --><input class="hover-star required" type="radio" value="{STAR.val}" title="{STAR.title}"{STAR.checked}/><!-- END: star -->
+                    <span id="hover-test" style="margin: 0 0 0 20px;">{LANG.star_note}</span>
+                </div>
+            </div>
+        </form>
+        <script type="text/javascript">
+        $(function() {
+            var isDisable = false;
+            $('.hover-star').rating({
+                focus : function(value, link) {
+                    var tip = $('#hover-test');
+                    if (!isDisable) {
+                        tip[0].data = tip[0].data || tip.html();
+                        tip.html(link.title || 'value: ' + value)
+                    }
+                },
+                blur : function(value, link) {
+                    var tip = $('#hover-test');
+                    if (!isDisable) {
+                        $('#hover-test').html(tip[0].data || '')
+                    }
+                },
+                callback : function(value, link) {
+                    if (!isDisable) {
+                        isDisable = true;
+                        $('.hover-star').rating('disable');
+                        sendrating('{NEWSID}', value, '{NEWSCHECKSS}');
+                    }
+                }
+            });
+            <!-- BEGIN: disablerating -->
+            $(".hover-star").rating('disable');
+            isDisable = true;
+            <!-- END: disablerating -->
+        })
+        </script>
+    </div>
+</div>
+```
+
+- Tìm toàn bộ nội dung trong cặp thẻ `<!-- BEGIN: socialbutton -->` và `<!-- END: socialbutton -->` thay lại thành
+
+```html
+<div class="news_column panel panel-default">
+    <div class="panel-body" style="margin-bottom:0">
+        <div style="display:flex;align-items:flex-start;">
+            <!-- BEGIN: facebook --><div class="margin-right"><div class="fb-like" style="float:left!important;margin-right:0!important" data-href="{DETAIL.link}" data-layout="button_count" data-action="like" data-show-faces="false" data-share="true"></div></div><!-- END: facebook -->
+            <!-- BEGIN: twitter --><div class="margin-right"><a href="http://twitter.com/share" class="twitter-share-button">Tweet</a></div><!-- END: twitter -->
+            <!-- BEGIN: zalo --><div><div class="zalo-share-button" data-href="" data-oaid="{ZALO_OAID}" data-layout="1" data-color="blue" data-customize=false></div></div><!-- END: zalo -->
+        </div>
+     </div>
+</div>
+```
