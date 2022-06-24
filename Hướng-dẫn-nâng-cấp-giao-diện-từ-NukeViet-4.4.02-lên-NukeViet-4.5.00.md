@@ -389,7 +389,7 @@ Thay lại thành
                     <!-- END FORFOOTER -->
 ```
 
-- Tìm toàn bộ nội dung trong cặp `<!-- BEGIN: files -->` và <!-- END: files --> thay lại thành
+- Tìm toàn bộ nội dung trong cặp `<!-- BEGIN: files -->` và `<!-- END: files -->` thay lại thành
 
 ```html
         <div class="panel panel-default">
