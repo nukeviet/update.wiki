@@ -25,7 +25,8 @@ Thì tìm tất cả các nút `type="submit"` nếu nó không có thuộc tín
 <button type="submit" name="btnsubmit">Submit</button>
 ```
 
-Lưu ý thuộc tính name không được có giá trị băng submit
+Lưu ý thuộc tính name không được có giá trị băng submit.     
+Nếu bạn không thực hiện bước này form của bạn sẽ bị submit 2 lần.
 
 ### Chỉnh sửa để chức năng lọc mã html nguy hiểm hoạt động trước khi submit form
 
