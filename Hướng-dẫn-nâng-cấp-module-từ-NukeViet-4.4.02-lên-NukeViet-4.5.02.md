@@ -26,7 +26,7 @@ Bắt buộc sử dụng betweenURLs - hàm kiểm tra việc đánh số trang 
 Ở trang cần đánh số trang, sau khi tính được tổng số item để chia trang xong, cần thêm ngay xuống dưới:
 ```php
 $urlappend = '&amp;' . NV_OP_VARIABLE . '=page-';
-betweenURLs($page, ceil($num_items/$per_page), $base_url, $urlappend, $prevPage, $nextPage);
+betweenURLs($page, ceil($num_items / $per_page), $base_url, $urlappend, $prevPage, $nextPage);
 ```
 Trong đó:
 - $page: Số trang hiện tại được xác định trước đó
