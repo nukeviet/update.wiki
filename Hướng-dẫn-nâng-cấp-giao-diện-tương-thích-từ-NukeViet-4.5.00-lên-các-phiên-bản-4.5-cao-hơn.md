@@ -46,13 +46,142 @@ $news_contents['css_autoplay'] = $news_contents['autoplay'] ? ' checked' : '';
 
 **Cập nhật news.css**
 
-Nếu giao diện của bạn có themes/ten-theme/css/news.css thì thêm xuống dưới cùng
+Nếu giao diện của bạn có themes/ten-theme/css/news.css thì:
+
+Tìm
+```css
+/* Responsive news */
+```
+Thêm lên trên
+```css
+/* Player */
+:root {
+    --plyr-color-main: #108DE5;
+    --plyr-audio-controls-background: transparent;
+}
+
+.news-detail-player {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 24px;
+    background-color: #f4f4f4;
+}
+
+.news-detail-player > .player {
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    -ms-flex-negative: 1;
+    flex-shrink: 1;
+    padding-right: 24px;
+}
+
+.news-detail-player > .source {
+    -ms-flex-positive: 0;
+    flex-grow: 0;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+    padding-right: 20px;
+}
+
+.news-detail-player > .tools {
+    -ms-flex-positive: 0;
+    flex-grow: 0;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+    padding-right: 20px;
+}
+
+.news-switch {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+}
+
+.news-switch .news-switch-btn {
+    margin-left: 5px;
+    position: relative;
+    width: 44px;
+    height: 22px;
+}
+
+.news-switch .news-switch-btn .news-switch-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.news-switch .news-switch-btn .news-switch-slider:before {
+    position: absolute;
+    content: "";
+    background-color: #d6dadf;
+    -webkit-transition: .4s;
+    transition: .4s;
+    height: 14px;
+    width: 36px;
+    left: 4px;
+    bottom: 4px;
+    border-radius: 7px;
+}
+
+.news-switch .news-switch-btn .news-switch-slider:after {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 0;
+    bottom: 0;
+    background-color: #4a5464;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.news-switch .news-switch-btn.checked .news-switch-slider:after {
+    background-color: #108DE5;
+    -webkit-transform: translateX(22px);
+    -ms-transform: translateX(22px);
+    transform: translateX(22px);
+}
+
+```
+Tìm đoạn có dạng `@media (max-width:499.98px) {` thêm vào bên trong đoạn đó
 ```css
 
+    .news-detail-player {
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        -ms-flex-pack: center;
+        justify-content: center;
+    }
 
-.witdh-100p {
-    width: 100%;
-}
+    .news-detail-player > .player {
+        padding-right: 0;
+        width: 100%;
+        -ms-flex-order: 1;
+        order: 2;
+    }
+
+    .news-detail-player > .source {
+        padding-right: 10;
+        -ms-flex-order: 0;
+        order: 0;
+        margin-top: 12px;
+    }
+
+    .news-detail-player > .tools {
+        padding-right: 0;
+        -ms-flex-order: 0;
+        order: 1;
+        margin-top: 12px;
+    }
 ```
 
 **Cập nhật news.js**
@@ -61,65 +190,178 @@ Nếu giao diện của bạn có themes/ten-theme/js/news.js thì:
 
 Tìm
 ```js
-    $('.submit-post').hover(function(){
+$(document).ready(function() {
 ```
 Thêm lên trên
 ```js
-    $('[data-toggle="pickaudio"]').click(function() {
-        var $this = $(this);
-        var area = "voice_" + $this.data('id');
-        var path = CFG.uploads_dir_user;
-        var currentpath = CFG.upload_current;
-        var currentfile = $("#voice_" + $this.data('id')).val();
-        var type = "file";
-        nv_open_browse(script_name + "?" + nv_name_variable + "=upload&popup=1&area=" + area + "&path=" + encodeURIComponent(path) + "&type=" + type + "&currentpath=" + encodeURIComponent(currentpath) + '&currentfile=' + encodeURIComponent(currentfile), "NVImg", 850, 420, "resizable=no,scrollbars=no,toolbar=no,location=no,status=no");
-        return false;
-    });
-```
+window.newsPls = {};
+window.newsSeek = 0;
 
-Thêm xuống dưới cùng của file
-```js
-function nv_change_voice_weight(id, tokend) {
-    var new_weight = $('#change_weight_' + id).val();
-    $('#change_weight_' + id).prop('disabled', true);
-    $.post(
-        script_name + '?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&' + nv_fc_variable + '=voices&nocache=' + new Date().getTime(),
-        'changeweight=' + tokend + '&id=' + id + '&new_weight=' + new_weight, function(res) {
-        $('#change_weight_' + id).prop('disabled', false);
-        var r_split = res.split("_");
-        if (r_split[0] != 'OK') {
-            alert(nv_is_change_act_confirm[2]);
-        }
-        location.reload();
+// Trình điều khiển báo nói
+function newsPlayVoice(voiceid, voicepath, voicetitle, autoplay) {
+    // Destroy các player đang phát
+    $.each(window.newsPls, function(k, v) {
+        v.destroy();
     });
-}
-
-function nv_change_voice_status(id, tokend) {
-    $('#change_status' + id).prop('disabled', true);
-    $.post(
-        script_name + '?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&' + nv_fc_variable + '=voices&nocache=' + new Date().getTime(),
-        'changestatus=' + tokend + '&id=' + id, function(res) {
-        $('#change_status' + id).prop('disabled', false);
-        if (res != 'OK') {
-            alert(nv_is_change_act_confirm[2]);
-            location.reload();
+    window.newsPls = {};
+    window.newsPls[voiceid] = new Plyr('#newsVoicePlayer', {
+        controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'airplay']
+    });
+    window.newsPls[voiceid].source = {
+        type: 'audio',
+        title: voicetitle,
+        sources: [{
+            src: voicepath
+        }],
+    };
+    window.newsPls[voiceid].isFirstPlay = true;
+    window.newsPls[voiceid].isPlaying = false;
+    window.newsPls[voiceid].on('playing', function() {
+        window.newsPls[voiceid].isPlaying = true;
+        if (window.newsPls[voiceid].isFirstPlay) {
+            window.newsPls[voiceid].isFirstPlay = false;
+            window.newsPls[voiceid].forward(window.newsSeek);
         }
     });
-}
-
-function nv_delele_voice(id, tokend) {
-    if (confirm(nv_is_del_confirm[0])) {
-        $.post(
-            script_name + '?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&' + nv_fc_variable + '=voices&nocache=' + new Date().getTime(),
-            'delete=' + tokend + '&id=' + id, function(res) {
-            var r_split = res.split("_");
-            if (r_split[0] == 'OK') {
-                location.reload();
-            } else {
-                alert(nv_is_del_confirm[2]);
+    window.newsPls[voiceid].on('pause', function() {
+        window.newsPls[voiceid].isPlaying = false;
+    });
+    window.newsPls[voiceid].on('ended', function() {
+        window.newsPls[voiceid].isPlaying = false;
+    });
+    window.newsPls[voiceid].on('ready', function() {
+        if (autoplay) {
+            window.newsPls[voiceid].play();
+        }
+        window.newsPls[voiceid].on('timeupdate', function() {
+            if (window.newsPls[voiceid].isPlaying) {
+                window.newsSeek = window.newsPls[voiceid].currentTime;
             }
         });
-    }
+    });
 }
+
+```
+
+Thêm vào trong đoạn `$(document).ready(function() {`
+```js
+
+    // Xử lý player
+    var playerCtn = $('#newsVoicePlayer');
+    if (playerCtn.length) {
+        newsPlayVoice(playerCtn.data('voice-id'), playerCtn.data('voice-path'), playerCtn.data('voice-title'), playerCtn.data('autoplay'));
+    }
+
+    // Chọn giọng đọc: Thiết lập làm giọng đọc mặc định lần sau
+    $('[data-news="voicesel"]').on('click', function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        if ($this.data('busy')) {
+            return;
+        }
+        $(this).data('busy', true);
+        $.ajax({
+            type: 'POST',
+            url: nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&nocache=' + new Date().getTime(),
+            dataType: 'json',
+            data: {
+                setDefaultVoice: $this.data('tokend'),
+                id: $this.data('id')
+            }
+        }).done(function() {
+            $this.data('busy', false);
+            $('[data-news="voiceval"]').html($this.text());
+            newsPlayVoice($this.data('id'), $this.data('path'), $this.text(), true);
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+            $this.data('busy', false);
+            console.error(jqXHR, textStatus, errorThrown);
+        });
+    });
+
+    // Bật/Tắt tự phát giọng đọc
+    $('[data-news="switchapl"]').on('click', function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        if ($this.data('busy')) {
+            return;
+        }
+        $(this).data('busy', true);
+        $.ajax({
+            type: 'POST',
+            url: nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&nocache=' + new Date().getTime(),
+            dataType: 'json',
+            data: {
+                'setAutoPlayVoice': $this.data('tokend')
+            }
+        }).done(function(res) {
+            $this.data('busy', false);
+            if (res.value == 1) {
+                $this.addClass('checked');
+            } else {
+                $this.removeClass('checked');
+            }
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+            $this.data('busy', false);
+            console.error(jqXHR, textStatus, errorThrown);
+        });
+    });    // Xử lý player
+    var playerCtn = $('#newsVoicePlayer');
+    if (playerCtn.length) {
+        newsPlayVoice(playerCtn.data('voice-id'), playerCtn.data('voice-path'), playerCtn.data('voice-title'), playerCtn.data('autoplay'));
+    }
+
+    // Chọn giọng đọc: Thiết lập làm giọng đọc mặc định lần sau
+    $('[data-news="voicesel"]').on('click', function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        if ($this.data('busy')) {
+            return;
+        }
+        $(this).data('busy', true);
+        $.ajax({
+            type: 'POST',
+            url: nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&nocache=' + new Date().getTime(),
+            dataType: 'json',
+            data: {
+                setDefaultVoice: $this.data('tokend'),
+                id: $this.data('id')
+            }
+        }).done(function() {
+            $this.data('busy', false);
+            $('[data-news="voiceval"]').html($this.text());
+            newsPlayVoice($this.data('id'), $this.data('path'), $this.text(), true);
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+            $this.data('busy', false);
+            console.error(jqXHR, textStatus, errorThrown);
+        });
+    });
+
+    // Bật/Tắt tự phát giọng đọc
+    $('[data-news="switchapl"]').on('click', function(e) {
+        e.preventDefault();
+        var $this = $(this);
+        if ($this.data('busy')) {
+            return;
+        }
+        $(this).data('busy', true);
+        $.ajax({
+            type: 'POST',
+            url: nv_base_siteurl + 'index.php?' + nv_lang_variable + '=' + nv_lang_data + '&' + nv_name_variable + '=' + nv_module_name + '&nocache=' + new Date().getTime(),
+            dataType: 'json',
+            data: {
+                'setAutoPlayVoice': $this.data('tokend')
+            }
+        }).done(function(res) {
+            $this.data('busy', false);
+            if (res.value == 1) {
+                $this.addClass('checked');
+            } else {
+                $this.removeClass('checked');
+            }
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+            $this.data('busy', false);
+            console.error(jqXHR, textStatus, errorThrown);
+        });
+    });
 ```
 
