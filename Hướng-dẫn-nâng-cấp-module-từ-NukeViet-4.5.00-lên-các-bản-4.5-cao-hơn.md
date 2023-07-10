@@ -7,3 +7,7 @@ Xem hướng dẫn nâng cấp module lên 4.5.00 [tại đây](https://github.c
 ## 4.5.02 lên 4.5.03
 
 Không cần làm gì
+
+## 4.5.03 lên 4.5.04
+
+Không cần làm gì
