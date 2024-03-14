@@ -10,6 +10,6 @@ Không cần làm gì
 
 [Hướng dẫn nâng cấp module từ NukeViet 4.4.02 lên NukeViet 4.4.03](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-module-t%E1%BB%AB-NukeViet-4.4.02-l%C3%AAn-NukeViet-4.4.03)
 
-## Từ 4.4.03 lên 4.4.06
+## Từ 4.4.03 lên 4.4.08
 
 Không cần làm gì
