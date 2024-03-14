@@ -17,3 +17,7 @@ Phiên bản này không cần làm gì về giao diện
 ## Từ 4.5.03 lên 4.5.04
 
 Phiên bản này không cần làm gì về giao diện
+
+## Từ 4.5.04 lên 4.5.05
+
+[Hướng dẫn nâng cấp giao diện tương thích từ NukeViet 4.5.02 lên NukeViet 4.5.03](https://github.com/nukeviet/update/wiki/Hướng-dẫn-nâng-cấp-giao-diện-tương-thích-từ-NukeViet-4.5.04-lên-NukeViet-4.5.05)
