@@ -24,7 +24,8 @@ Thêm xuống dưới
 
 > Làm mục này để hỗ trợ trình soạn thảo CKEditor 5 hiển thị đúng với nội dung hiển thị khi soạn thảo.
 
-Thêm vào themes/theme-cua-ban/css/style.css
+Nếu bạn chỉ cần cập nhật nhanh, hãy thêm vào themes/theme-cua-ban/css/style.css nguyên đoạn CSS bên dưới.    
+Nếu cần cập nhật một cách tối ưu hãy thêm đoạn `:root {...}` vào đầu file style.css và phần còn lại vào bên dưới đoạn `.nv-docviewer {...}` vừa thêm ở bước bên trên.
 
 ```css
 :root {
