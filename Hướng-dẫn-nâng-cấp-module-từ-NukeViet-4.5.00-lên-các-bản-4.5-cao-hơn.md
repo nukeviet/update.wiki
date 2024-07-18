@@ -10,4 +10,4 @@ Không cần làm gì
 
 ## 4.5.05 lên 4.5.06
 
-[Hướng dẫn nâng cấp module từ NukeViet 4.5.00 lên NukeViet 4.5.02](https://github.com/nukeviet/update/wiki/Hướng-dẫn-nâng-cấp-module-từ-NukeViet-4.5.05-lên-NukeViet-4.5.06)
+[Hướng dẫn nâng cấp module từ NukeViet 4.5.05 lên NukeViet 4.5.06](https://github.com/nukeviet/update/wiki/Hướng-dẫn-nâng-cấp-module-từ-NukeViet-4.5.05-lên-NukeViet-4.5.06)
