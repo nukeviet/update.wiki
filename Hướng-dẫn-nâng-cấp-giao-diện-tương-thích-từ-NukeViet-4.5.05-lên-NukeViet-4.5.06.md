@@ -1,3 +1,5 @@
+> Chúng tôi cung cấp một công cụ tự động làm các thao tác trong tài liệu này tại đây https://github.com/vinades/updatetheme
+
 ### Chuyển ckeditor 4 sang 5 và tiến tới gỡ bỏ ckeditor 4 sau 1 năm
 
 **Làm bước này nếu bạn muốn tối ưu. Không bắt buộc**
