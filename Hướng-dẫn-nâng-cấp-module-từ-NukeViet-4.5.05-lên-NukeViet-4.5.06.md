@@ -2,7 +2,7 @@ Xem hướng dẫn nâng cấp module lên 4.5.05 [tại đây](https://github.c
 
 ### Chuyển dùng Ckeditor 4 sang Ckeditor 5
 
-> Làm bước này cho các module trước ngày 01/08/2025
+> Nếu bạn đang tìm tài liệu hướng dẫn cập nhật module lên 4.5.06 hãy đọc và làm theo. Nếu bạn đang tìm tài liệu cập nhật module lên cao hơn nữa thì bỏ qua tài liệu này và hãy chuyển luôn sang [Hướng dẫn nâng cấp module từ NukeViet 4.5.06 lên NukeViet 4.5.07](https://github.com/nukeviet/update/wiki/Hướng-dẫn-nâng-cấp-module-từ-NukeViet-4.5.06-lên-NukeViet-4.5.07)
 
 Nếu module của bạn sử dụng trình soạn thảo ngoài site cho một số tính năng đặc biệt cần cập nhật nó sang ckeditor 5 theo nguyên tắc sau:
 
