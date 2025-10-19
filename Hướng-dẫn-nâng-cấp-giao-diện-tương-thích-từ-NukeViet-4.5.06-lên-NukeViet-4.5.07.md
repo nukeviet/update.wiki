@@ -1,6 +1,6 @@
 > Chúng tôi cung cấp một công cụ tự động làm các thao tác trong tài liệu này tại đây https://github.com/vinades/updatetheme
 
-**Các bước bắt buộc**
+## Các bước bắt buộc
 
 Mở themes/ten-theme/css/style.css tìm 
 ```css
@@ -171,7 +171,11 @@ Nếu giao diện của bạn có themes/ten-theme/modules/comment/main.tpl thì
                 <!-- END: editor -->
 ```
 
-**Các bước tùy chọn, có thể làm hoặc không**
+## Các bước tùy chọn, có thể làm hoặc không
+
+### Giao diện chung
+
+> Mục tiêu hỗ trợ hiển thị trình soạn thảo trong Bootstrap Modal (ít có) và tối ưu giao diện bảng biểu trong nội dung soạn thảo
 
 Thêm vào themes/ten-theme/css/style.css
 ```css
@@ -188,3 +192,100 @@ figure {
 }
 ```
 Nếu bên trong dấu ... có `text-align: center;` thì sửa `figure {` thành `figure:not(.table):not(.media):not(.nv-media) {`
+
+### Module news
+
+> Mục tiêu hỗ trợ block tùy chỉnh dạng mới, nếu không cập nhật thì dùng dạng cũ (block bên trên chuyên mục)
+
+Nếu giao diện của bạn có themes/ten-theme/modules/news/theme.php thì mở lên:
+
+Tìm hàm `viewsubcat_main`, bên trong nó xác định đoạn code tương tự:
+```php
+            $_block_topcat_by_id = '[' . strtoupper($module_name) . '_TOPCAT_' . $array_row_i['catid'] . ']';
+            if (in_array('1', $array_row_i['ad_block_cat'], true)) {
+                if (!nv_check_block_topcat_news($array_row_i['catid'])) {
+                    nv_add_block_topcat_news($array_row_i['catid']);
+                }
+                $xtpl->assign('BLOCK_TOPCAT', $_block_topcat_by_id);
+                $xtpl->parse('main.listcat.block_topcat');
+            } else {
+                if (nv_check_block_topcat_news($array_row_i['catid'])) {
+                    nv_remove_block_topcat_news($array_row_i['catid']);
+                }
+            }
+
+            $_block_bottomcat_by_id = '[' . strtoupper($module_name) . '_BOTTOMCAT_' . $array_row_i['catid'] . ']';
+            if (in_array('2', $array_row_i['ad_block_cat'], true)) {
+                if (!nv_check_block_block_botcat_news($array_row_i['catid'])) {
+                    nv_add_block_botcat_news($array_row_i['catid']);
+                }
+                $xtpl->assign('BLOCK_BOTTOMCAT', $_block_bottomcat_by_id);
+                $xtpl->parse('main.listcat.block_bottomcat');
+            } else {
+                if (nv_check_block_block_botcat_news($array_row_i['catid'])) {
+                    nv_remove_block_botcat_news($array_row_i['catid']);
+                }
+            }
+```
+Thay lại thành
+```php
+            if (in_array('1', $array_row_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_TOPCAT', nv_tag2pos_block(nv_get_blcat_tag($array_row_i['catid'], 1)));
+                $xtpl->parse('main.listcat.block_topcat');
+            }
+            if (in_array('2', $array_row_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_BOTTOMCAT', nv_tag2pos_block(nv_get_blcat_tag($array_row_i['catid'], 2)));
+                $xtpl->parse('main.listcat.block_bottomcat');
+            }
+```
+
+Tìm hàm `viewcat_two_column`, bên trong nó xác định đoạn code tương tự
+```php
+            // Block Top
+            $array_catpage_i['ad_block_cat'] = isset($array_catpage_i['ad_block_cat']) ? explode(',', $array_catpage_i['ad_block_cat']) : [];
+            if (($a + 1) % 2) {
+                $_block_topcat_by_id = '[' . strtoupper($module_name) . '_TOPCAT_' . $array_catpage_i['catid'] . ']';
+                if (in_array('1', $array_catpage_i['ad_block_cat'], true)) {
+                    if (!nv_check_block_topcat_news($array_catpage_i['catid'])) {
+                        nv_add_block_topcat_news($array_catpage_i['catid']);
+                    }
+                    $xtpl->assign('BLOCK_TOPCAT', $_block_topcat_by_id);
+                    $xtpl->parse('main.loopcat.block_topcat');
+                } else {
+                    if (nv_check_block_topcat_news($array_catpage_i['catid'])) {
+                        nv_remove_block_topcat_news($array_catpage_i['catid']);
+                    }
+                }
+            }
+
+            // Block Bottom
+            if ($a % 2) {
+                $_block_bottomcat_by_id = '[' . strtoupper($module_name) . '_BOTTOMCAT_' . $array_catpage_i['catid'] . ']';
+                if (in_array('2', $array_catpage_i['ad_block_cat'], true)) {
+                    if (!nv_check_block_block_botcat_news($array_catpage_i['catid'])) {
+                        nv_add_block_botcat_news($array_catpage_i['catid']);
+                    }
+                    $xtpl->assign('BLOCK_BOTTOMCAT', $_block_bottomcat_by_id);
+                    $xtpl->parse('main.loopcat.block_bottomcat');
+                } else {
+                    if (nv_check_block_block_botcat_news($array_catpage_i['catid'])) {
+                        nv_remove_block_botcat_news($array_catpage_i['catid']);
+                    }
+                }
+            }
+```
+Thay lại thành
+```php
+            // Block Top
+            $array_catpage_i['ad_block_cat'] = isset($array_catpage_i['ad_block_cat']) ? explode(',', $array_catpage_i['ad_block_cat']) : [];
+            if (($a + 1) % 2 and in_array('1', $array_catpage_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_TOPCAT', nv_tag2pos_block(nv_get_blcat_tag($array_catpage_i['catid'], 1)));
+                $xtpl->parse('main.loopcat.block_topcat');
+            }
+
+            // Block Bottom
+            if ($a % 2 and in_array('2', $array_catpage_i['ad_block_cat'], true)) {
+                $xtpl->assign('BLOCK_BOTTOMCAT', nv_tag2pos_block(nv_get_blcat_tag($array_catpage_i['catid'], 2)));
+                $xtpl->parse('main.loopcat.block_bottomcat');
+            }
+```
