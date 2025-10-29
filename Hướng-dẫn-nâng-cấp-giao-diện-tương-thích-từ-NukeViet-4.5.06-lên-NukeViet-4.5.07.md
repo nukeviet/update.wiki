@@ -171,6 +171,21 @@ Nếu giao diện của bạn có themes/ten-theme/modules/comment/main.tpl thì
                 <!-- END: editor -->
 ```
 
+### Cập nhật giao diện module users
+
+Nếu giao diện của bạn có themes/ten-theme/modules/users/lostpass_form.tpl thì mở lên tìm và xoá dòng
+```html
+                        <input type="hidden" value="" name="gcaptcha_session"/>
+```
+Tìm dòng:
+```html
+             <input type="hidden" name="checkss" value="{DATA.checkss}" />
+```
+Thêm xuống dưới:
+```html
+            <input type="hidden" value="" name="gcaptcha_session"/>
+```
+
 ## Các bước tùy chọn, có thể làm hoặc không
 
 ### Giao diện chung
