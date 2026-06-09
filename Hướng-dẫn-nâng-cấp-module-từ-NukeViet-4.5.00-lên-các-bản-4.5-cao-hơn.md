@@ -19,3 +19,7 @@ Không cần làm gì
 ## 4.5.07 lên 4.5.08
 
 Không cần làm gì
+
+## 4.5.08 lên 4.5.09
+
+[Hướng dẫn nâng cấp module từ NukeViet 4.5.08 lên NukeViet 4.5.09](https://github.com/nukeviet/update/wiki/Hướng-dẫn-nâng-cấp-module-từ-NukeViet-4.5.08-lên-NukeViet-4.5.09)
