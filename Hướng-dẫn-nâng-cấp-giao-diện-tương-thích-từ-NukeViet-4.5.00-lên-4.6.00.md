@@ -36,7 +36,7 @@ Phiên bản này không cần làm gì về giao diện
 
 ## Từ 4.5.08 lên 4.5.09
 
-[Hướng dẫn nâng cấp giao diện tương thích từ NukeViet 4.5.08 lên NukeViet 4.5.09](https://github.com/nukeviet/update/wiki/Hướng-dẫn-nâng-cấp-giao-diện-tương-thích-từ-NukeViet-4.5.08-lên-NukeViet-4.5.09)
+Không cần làm gì
 
 ## Từ 4.5.09 lên 4.6.00
 
