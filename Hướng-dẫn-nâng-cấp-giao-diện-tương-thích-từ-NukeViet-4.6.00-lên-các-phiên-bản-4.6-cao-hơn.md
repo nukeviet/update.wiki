@@ -8,4 +8,4 @@ Phiên bản này không cần làm gì về giao diện
 
 ## Từ 4.6.02 lên 4.6.03
 
-[Hướng dẫn nâng cấp giao diện tương thích từ NukeViet 4.6.02 lên NukeViet 4.6.03](https://github.com/nukeviet/update/wiki/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-n%C3%A2ng-c%E1%BA%A5p-giao-di%E1%BB%87n-t%C6%B0%C6%A1ng-th%C3%ADch-t%E1%BB%AB-NukeViet-4.5.00-l%C3%AAn-NukeViet-4.5.01)
+[Hướng dẫn nâng cấp giao diện tương thích từ NukeViet 4.6.02 lên NukeViet 4.6.03](https://github.com/nukeviet/update/wiki/Hướng-dẫn-nâng-cấp-giao-diện-tương-thích-từ-NukeViet-4.6.02-lên-NukeViet-4.6.03)
